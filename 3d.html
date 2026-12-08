@@ -2562,7 +2562,8 @@ function trueHalfTan(){                                   // tan of half the hor
   if(TS.diag>0){ var wcm=TS.diag*2.54*sw/Math.hypot(sw,sh); return f*wcm/2/TS.dist; }
   return f*Math.tan(20*Math.PI/180);
 }
-function eyeFov(){ return 2*Math.atan(trueHalfTan()/EYEZ/Math.max(camera.aspect,0.2))*180/Math.PI; }
+var PHOTO=null;   // the studio's photographs: their lens (horizontal angle, for the picture's proportions), while they are taken
+function eyeFov(){ if(PHOTO)return 2*Math.atan(Math.tan(PHOTO.hf/2)/Math.min(camera.aspect,PHOTO.ar))*180/Math.PI; return 2*Math.atan(trueHalfTan()/EYEZ/Math.max(camera.aspect,0.2))*180/Math.PI; }
 function setEyeFov(){ camera.fov=eyeFov(); camera.updateProjectionMatrix(); }
 function setEyeZoom(z){ EYEZ=Math.max(0.25,Math.min(4,z)); setEyeFov(); }
 var tsScreen=document.getElementById('tsScreen'), tsDist=document.getElementById('tsDist'), tsOut=document.getElementById('tsOut');
@@ -2586,8 +2587,8 @@ tsDist.addEventListener('input',tsSet);
 // that, the room's best corner is found by casting rays from a dozen spots and keeping the one that sees the most.
 var probeRay=new T.Raycaster(); probeRay.firstHitOnly=true;
 var probeCam=new T.PerspectiveCamera(50,1.6,.05,60);
-function viewObstacles(){   // walls, doors as they are, and all furniture (even when hidden, so switching it on never puts you inside a sofa)
-  return solids.filter(function(o){return o.isMesh&&o.userData.grpOn!==false&&(o.visible||o.userData.f);}).concat(floors.filter(function(o){return o.visible;}));
+function viewObstacles(){   // walls, doors as they are, and all furniture (even when hidden, so switching it on never puts you inside a sofa), the pieces placed in the 3D too
+  return solids.filter(function(o){return o.isMesh&&o.userData.grpOn!==false&&(o.visible||o.userData.f);}).concat(floors.filter(function(o){return o.visible;}),(typeof fsolids!=='undefined'&&fsolids)||[]);
 }
 function castDist(obs,o,d,far){probeRay.set(o,d);probeRay.far=far;var h=probeRay.intersectObjects(obs,false)[0];return h?h.distance:far;}
 function assessView(obs,pos,dir,seated,z,tight){
@@ -2597,7 +2598,7 @@ function assessView(obs,pos,dir,seated,z,tight){
   probeCam.aspect=Math.max(camera.aspect,1.2); probeCam.fov=Math.min(75,2*Math.atan(trueHalfTan()/(z||1)/probeCam.aspect)*180/Math.PI);
   probeCam.position.copy(pos); probeCam.lookAt(pos.clone().add(dir)); probeCam.updateProjectionMatrix(); probeCam.updateMatrixWorld();
   var near=0,sum=0,n=0,furn=0,deep=0,ndc=new T.Vector2();
-  for(var i=0;i<9;i++)for(var j=0;j<5;j++){ndc.set(-.9+i*.225,-.8+j*.4);probeRay.setFromCamera(ndc,probeCam);probeRay.far=8;var h=probeRay.intersectObjects(obs,false)[0],d=h?h.distance:8;if(d<1.2)near++;if(h&&h.object.userData.f)furn++;if(d>=5.5)deep++;sum+=d;n++;}
+  for(var i=0;i<9;i++)for(var j=0;j<5;j++){ndc.set(-.9+i*.225,-.8+j*.4);probeRay.setFromCamera(ndc,probeCam);probeRay.far=8;var h=probeRay.intersectObjects(obs,false)[0],d=h?h.distance:8;if(d<1.2)near++;if(h&&(h.object.userData.f||(fsolids&&fsolids.indexOf(h.object)>-1)))furn++;if(d>=5.5)deep++;sum+=d;n++;}
   var ok=ahead>=(tight?1.2:1.6)&&near/n<=(tight?.6:.3)&&!inside&&(seated||clear>=.2);
   return {ok:ok,ahead:ahead,clear:clear,blocked:near/n,open:sum/n,inside:inside,room:!inside&&clear>=.2,furn:furn/n,deep:deep/n};   // room: you can stand there
 }
@@ -2631,7 +2632,7 @@ function composeRoom(rm,obs){   // as a photographer would: from a far corner, a
 var RESOLVED={};
 function resolveView(name){
   var v=VIEWS[name]; if(v.mode==='overview')return v;
-  var key=LAYOUT+'|'+state.d+DOORV+'|'+state.isl+'|'+name; if(RESOLVED[key])return RESOLVED[key];
+  var key=LAYOUT+'|'+state.d+DOORV+'|'+state.isl+'|'+((typeof fsolids!=='undefined'&&fsolids&&fsolids.length)||0)+'|'+name; if(RESOLVED[key])return RESOLVED[key];
   var obs=viewObstacles(), rm=roomAt(v.pos[0],v.pos[1]), seated=v.pos[2]<EYE-10, out=null;
   var fits=(!v.need||hasPiece(v.need,v.pos[0],v.pos[1],seated?70:220))&&(!v.room||(rm&&rm.n.indexOf(v.room)===0));
   if(fits){
@@ -2890,7 +2891,7 @@ function cpRename(id,v){ v=(v||'').trim(); if(!v)return; CPS.forEach(function(q)
   var nm=document.getElementById('layoutname'); if(nm&&LAYOUT===id)nm.textContent=v; cpBar(); }
 function cpBar(mode){ var g=document.getElementById('layout'); if(!g)return; var bar=document.getElementById('cpbar');
   if(!bar){ bar=document.createElement('div'); bar.id='cpbar'; bar.className='cpbar'; g.parentNode.insertBefore(bar,g.nextSibling); }
-  var c=cpIs(LAYOUT)&&CPS.filter(function(q){ return q.id===LAYOUT; })[0]; bar.hidden=!c; if(!c)return;
+  var c=cpIs(LAYOUT)&&CPS.filter(function(q){ return q.id===LAYOUT; })[0]&&!ALL.inStudio&&CPS.filter(function(q){ return q.id===LAYOUT; })[0]; bar.hidden=!c; if(!c)return;   // the studio's options are chosen there, not renamed or deleted here
   if(mode==='ren'){ bar.innerHTML='<input type="text" maxlength="60" aria-label="Name of your copy"><button type="button" data-a="ok">Save</button><button type="button" data-a="no">Cancel</button>';
     var inp=bar.querySelector('input'); inp.value=c.name; inp.focus(); inp.select();
     inp.addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Enter')cpRename(c.id,inp.value); if(e.key==='Escape')cpBar(); });
@@ -3685,7 +3686,7 @@ function finApplyMat(m,p){ var need=false;
     m.sheenColor.setHex(p.sheenColor!==undefined?p.sheenColor:0xFFFFFF); m.sheenRoughness=p.sheenRoughness!==undefined?p.sheenRoughness:1; }
   if(need)m.needsUpdate=true; }
 function finApply(t,id){ var x=FIN_BY[id]; if(!x)return;
-  FIN_T[t].forEach(function(key){ if(!M[key])return; var p=x.d?FIN_SNAP[key]:x.p();
+  FIN_T[t].forEach(function(key){ if(!M[key])return; var p=x.d&&!x.p?FIN_SNAP[key]:x.p();
     var mats=[M[key]]; Object.keys(MC).forEach(function(k){ if(k.indexOf(key+'|')===0&&!/\|model$/.test(k)&&mats.indexOf(MC[k])<0)mats.push(MC[k]); });   // the cut copies of tall pieces follow
     mats.forEach(function(m){ finApplyMat(m,p); }); });
   renderer.shadowMap.needsUpdate=true; dirty=true; }
@@ -3705,8 +3706,15 @@ function finRestore(js){ var o=JSON.parse(js); FIN=o.f; finSave(); Object.keys(F
   if(state.fl!==o.fl){ setKey('fl',o.fl,true); applyState(); } finUI(); }
 function finHis(label,was){ var now=finState(); if(now!==was)hDo(label,function(){ finRestore(was); },function(){ finRestore(now); }); }
 function finCommit(id){ var x=FIN_BY[id], was=finState(); if(x.d)delete FIN[x.t]; else FIN[x.t]=id; finSave(); finApply(x.t,id); finShow(x); finUI(); finHis(finSurf(x.t).n+': '+x.n,was);
-  toast('',finSurf(x.t).n+': '+x.n+(x.d?' (the design)':' · colour from '+finFromShort(x))); }
+  toast('',finSurf(x.t).n+': '+x.n+(x.d?' (the design)':x.src&&x.src.length?' · colour from '+finFromShort(x):' · '+(x.sub||''))); }
 function finReset(){ var was=finState(); FIN={}; finSave(); if(FIN_FL&&state.fl!==FIN_FL){ setKey('fl',FIN_FL,true); applyState(); } FIN_FL=null; setTimeout(function(){ finHis('Back to the design',was); },0); Object.keys(FIN_T).forEach(function(t){ finApply(t,t+':design'); }); finUI(); toast('','Back to the design: every finish restored'); }
+// the apartment's style (from the studio's brief): its samples are the design, so Back to the design returns to it
+var STY=ALL.styles&&ALL.style?ALL.styles.filter(function(q){ return q.id===ALL.style; })[0]:null;
+function finStyleDesign(S){ if(!S)return; Object.keys(FIN_T).forEach(function(t){ var sid=S.fin[t], x=FIN_BY[sid], d=FIN_BY[t+':design']; if(!x||!d)return; d.n=x.n; d.sub=x.sub; d.p=x.p; d.fl=x.fl; }); }
+if(FIN_ON&&STY){ finStyleDesign(STY); Object.keys(FIN_T).forEach(function(t){ finApply(t,t+':design'); }); if(STY.fl&&state.fl!==STY.fl&&!SHARE){ state.fl=STY.fl; } }
+function finStyle(id){ var S=(ALL.styles||[]).filter(function(q){ return q.id===id; })[0]; if(!S)return; var was=finState();     // a whole style on trial: every surface and the kind of floor
+  Object.keys(FIN_T).forEach(function(t){ var sid=S.fin[t]; if(!FIN_BY[sid])return; if(STY&&STY.id===id)delete FIN[t]; else FIN[t]=sid; finApply(t,finCur(t)); });
+  if(S.fl&&state.fl!==S.fl){ setKey('fl',S.fl,true); applyState(); } finSave(); finUI(); finHis('Style: '+S.n,was); toast('',S.n+(STY&&STY.id===id?' (the design)':' on trial')+'. Back to the design restores '+(STY?STY.n:'yours')+'.'); }
 if(FIN_ON)Object.keys(FIN).forEach(function(t){ if(FIN_T[t])finApply(t,finCur(t)); });   // what was tried in this browser before
 
 // swatches: a crop of each sample at its tint, for the cards, the tray and the labels on the model
@@ -3758,6 +3766,8 @@ function finScheme(i){ var cmp=SCHEMES[i][2], was=finState();
   finSave(); finUI(); finHis('Scheme: '+SCHEMES[i][0],was); toast('',SCHEMES[i][0]+': '+SCHEMES[i][1]+'. Back to the design restores yours.'); }
 function finExtras(){
   var sc=document.getElementById('finschemes'), me=document.getElementById('finmeter'); if(!sc||!me)return;
+  if(!sc.childNodes.length&&ALL.styles&&ALL.styles.length){ var l0=document.createElement('span'); l0.className='hint'; l0.textContent='Try a style:'; sc.appendChild(l0);
+    ALL.styles.forEach(function(q){ var b=document.createElement('button'); b.type='button'; b.textContent=q.n; b.title=(q.blurb||q.n)+(STY&&STY.id===q.id?' (your style)':''); b.addEventListener('click',function(){ finStyle(q.id); }); sc.appendChild(b); }); }
   if(!sc.childNodes.length){ var l=document.createElement('span'); l.className='hint'; l.textContent='Try a scheme:'; sc.appendChild(l);
     SCHEMES.forEach(function(q,i){ var b=document.createElement('button'); b.type='button'; b.textContent=q[0]; b.title=q[1]+', from your measured samples'; b.addEventListener('click',function(){ finScheme(i); }); sc.appendChild(b); }); }
   sc.hidden=false;
@@ -3776,7 +3786,7 @@ function finUI(){ if(!FIN_ON)return;
     b.type='button'; b.className='fcard'; b.setAttribute('aria-pressed',finTab&&!finTrayOff&&finSel===s.id?'true':'false'); b.disabled=!here;
     b.appendChild(finSw(id,88,88)); var l=document.createElement('span'); l.className='fl'; l.textContent=s.n; b.appendChild(l);
     var n=document.createElement('b'); n.textContent=x.n; b.appendChild(n);
-    var sm=document.createElement('small'); sm.textContent=!here?'not in this plan':x.d?'the design':'on trial · from '+finFromShort(x); if(!x.d&&here)sm.className='tr'; b.appendChild(sm);
+    var sm=document.createElement('small'); sm.textContent=!here?'not in this plan':x.d?'the design':(x.src&&x.src.length?'on trial · from '+finFromShort(x):'on trial · '+(x.sub||'')); if(!x.d&&here)sm.className='tr'; b.appendChild(sm);
     b.addEventListener('click',function(){ finOpen(s.id); }); fboard.appendChild(b); });
   var fs=document.getElementById('finsrc'), on=FIN_S.filter(finPresent).map(function(s){ return {s:s,x:FIN_BY[finCur(finActive(s))]}; }).filter(function(q){ return !q.x.d; });
   fs.textContent=''; fs.hidden=!on.length;
@@ -4771,11 +4781,13 @@ function pfKitchen(X,v){ var sides0=pfRank(X,{len:200}), fits=[];
   var sides=fits.length?[fits[v%fits.length]]:[], run=null;
   for(var i=0;i<sides.length&&!run;i++){ var s=sides[i], mark=X.placed.length, q=X.S[s], L=pfFree(X,s), seq=L>=300?['fridge60','base60','sink80','dw60','hob60']:L>=240?['base60','sink80','dw60','hob60']:['sink80','dw60','hob60'];
     var need=seq.reduce(function(a,t){ return a+FDEF[t].w; },0), extra=L-need, fill=[]; [90,80,60,45,30].forEach(function(wd){ while(extra>=wd&&fill.length<4){ fill.push('base'+wd); extra-=wd; } });
-    var order=seq.slice(0,seq.length-1).concat(fill.slice(0,Math.ceil(fill.length/2))).concat([seq[seq.length-1]]).concat(fill.slice(Math.ceil(fill.length/2)));
-    var at=null, ok=true;
+    var req=function(a){ return a.map(function(t){ return [t,1]; }); }, opt=function(a){ return a.map(function(t){ return [t,0]; }); }, f1=fill.slice(0,Math.ceil(fill.length/2)), f2=fill.slice(Math.ceil(fill.length/2));
+    var dflt=req(seq.slice(0,seq.length-1)).concat(opt(f1)).concat(req([seq[seq.length-1]])).concat(opt(f2)), orders=X.st==='L'?[opt(f1).concat(req(seq)).concat(opt(f2)),opt(f1.concat(f2)).concat(req(seq)),req(seq).concat(opt(f1.concat(f2))),dflt]:[dflt];   // an L: plain cabinets at an end, so the corner it turns at is a cabinet, not the hob or the sink
+    var at=null, ok=true, order=null;
+    for(var oi=0;oi<orders.length&&at==null;oi++){ order=orders[oi];
     for(var lo=q.lo;lo<=q.hi-need&&!at;lo+=5){ X.placed.splice(mark); var u=lo; ok=true;
-      for(var j=0;j<order.length;j++){ var t=order[j], W=FDEF[t].w; var p=pfPut(X,t,s,u+W/2,{front:t==='fridge60'?0:100},true); if(!p){ if(j<seq.length){ ok=false; break; } continue; } u+=W; }
-      if(ok)at=lo; }
+      for(var j=0;j<order.length;j++){ var t=order[j][0], W=FDEF[t].w; var p=pfPut(X,t,s,u+W/2,{front:t==='fridge60'?0:100},true); if(!p){ if(order[j][1]){ ok=false; break; } continue; } u+=W; }
+      if(ok)at=lo; } }
     if(!ok||at==null){ X.placed.splice(mark); continue; }
     run={s:s,items:X.placed.slice(mark)}; }
   if(!run)return null;
@@ -4792,6 +4804,7 @@ function pfKitchen(X,v){ var sides0=pfRank(X,{len:200}), fits=[];
 function pfLeg(X,run){ var s=run.s, q=X.S[s], it=run.items, f0=it[0].p, fl=it[it.length-1].p, ends=[];     // the run turns the corner: base units, and wall units over them, along the next wall
   if(Math.abs(f0.u-FDEF[f0.t].w/2-q.lo)<3)ends.push(['lo',it[0]]); if(Math.abs(fl.u+FDEF[fl.t].w/2-q.hi)<3)ends.push(['hi',it[it.length-1]]);
   for(var i=0;i<ends.length;i++){ var e=ends[i][0], cu=ends[i][1], s2=q.h?(e==='lo'?'left':'right'):(e==='lo'?'top':'bottom'); if(X.open[s2])continue;
+    if(!/^base\d/.test(cu.p.t))continue;                  // the leg's first cabinet stands in front of the corner unit: only a plain cabinet can be there
     var sg=(s==='top'||s==='left')?1:-1, u0=q.c+sg*60, z=cu.z, mark=X.placed.length, n=0; cu.z=[];
     for(var j=0;j<4;j++){ if(!pfPut(X,'base60',s2,u0+sg*(n*60+30),{front:100},true))break; n++; }
     cu.z=z; if(n<2){ X.placed.splice(mark); continue; }
@@ -4881,7 +4894,7 @@ var PF_STY={living:[['sofa','Sofa and armchairs'],['corner','Corner sofa'],['fac
   entry:[['shoe','Shoe cabinet and mirror'],['bench','Bench and coat stand']], corridor:[['art','Pictures'],['console','Console and pictures']],
   garden:[['dine','Dining and loungers'],['lounge','Lounge set'],['both','Dining and lounge']]};
 PF_STY.reception=PF_STY.recdin=PF_STY.living;
-function pfTy(T,ri){ if(ri==='g')return pfGardenRect()?'garden':null; var t=pfType(T.rooms[ri].n); return t==='outdoor'?'garden':t; }
+function pfTy(T,ri){ if(ri==='g')return pfGardenRect()?'garden':null; var nm=T.rooms[ri].n, B=ALL.brief, t=(B&&B.roles&&B.roles[nm])||pfType(nm); return t==='outdoor'?'garden':t; }   // the brief says what each room is used as
 // a proposal for room ri (or 'g', the garden) in set st: the pieces, in the room's own terms. A set that does not fit says why
 // (miss); before saying so, the other arrangements are tried
 function pfPropose(T,ri,mode,v,st){ v=v||0; var P=pfPropose1(T,ri,mode,v,st); if(P.miss&&P.alts>1)for(var k=1;k<P.alts;k++){ var Q=pfPropose1(T,ri,mode,v+k,st); if(!Q.miss){ Q.v=(v+k)%Q.alts; return Q; } } return P; }
@@ -4936,6 +4949,13 @@ function pfApply(P,ri,stamp){ var T=peT(), R=pfRm(T,ri).r;     // a proposal in:
   P.pieces.forEach(function(q,j){ fList().push({id:q.t+'-'+stamp+'-'+j,t:q.t,x:q.x,y:q.y,r:q.r}); }); }
 function pfFrUse(){ var F=PE.fr; if(!F||!F.prop||!F.prop.pieces.length)return; var ri=F.list[F.i], P=F.prop, stamp=Date.now().toString(36);
   pfDo(function(){ pfApply(P,ri,stamp); }); F.done++; F.i++; F.v=0; pfFrShow(); }
+function pfAutoAll(only){ var T=peT(), B=ALL.brief||{}, list=T.rooms.map(function(r,i){ return i; }).filter(function(ri){ return !only||only.indexOf(T.rooms[ri].n)>-1; }), stamp=Date.now().toString(36), n=0, said=[];   // every room (or only those named) and the garden its set from the brief (or the usual one): one undo takes it back
+  if(pfGardenRect()&&!only)list.push('g');
+  pfDo(function(){ list.forEach(function(ri){ var ty=pfTy(T,ri); if(!ty)return; var nm=pfRm(T,ri).n, want=ri==='g'?B.garden:(B.sets||{})[nm], P=pfPropose(T,ri,'replace',0,want);
+      if(P.miss&&want){ said.push(nm+': '+P.miss); P=pfPropose(T,ri,'replace',0); }
+      if(!P.pieces.length&&!P.fitted&&P.X&&P.X.clr&&P.X.clr.n){ var Q=pfPropose(T,ri,'add',0,want); if(Q.pieces.length){ Q.md='add'; P=Q; } }
+      P.md=P.md||'replace'; if(!P.pieces.length)return; pfApply(P,ri,stamp+(ri==='g'?'g':ri)); n++; }); });
+  return {rooms:n,notes:said}; }
 function pfFrAll(){ var F=PE.fr; if(!F||!F.prop)return; var T=peT(), stamp=Date.now().toString(36), n=0, at=F.i;    // this room's set, and each room left its usual set (or the one chosen for its kind): one undo takes them all back
   pfDo(function(){ for(var i=at;i<F.list.length;i++){ var ri=F.list[i], ty=pfTy(T,ri), md=F.modes[ri]||F.mode, P=i===at?F.prop:pfPropose(T,ri,md,0,F.st[ty]);
       if(i!==at&&P.miss){ P=pfPropose(T,ri,md,0); } P.md=P.md||md; if(!P.pieces.length)continue; pfApply(P,ri,stamp+i); n++; } });
@@ -5458,6 +5478,212 @@ function peDone(){ try{ if(typeof peIndex==='function')peIndex(LAYOUT); }catch(e
 document.getElementById('pe3dx').addEventListener('click',function(){ try{ if(typeof peIndex==='function')peIndex(LAYOUT); }catch(e){} window.parent.postMessage({apt:'open3d',plan:LAYOUT},'*'); });
 var PE_PLANPG=null; if(!document.documentElement.classList.contains('embed'))try{ fetch('plan.html',{method:'HEAD'}).then(function(r){ if(r.ok)PE_PLANPG='plan.html'; }).catch(function(){}); }catch(e){}   // the site has a plan page: 2D editing happens there
 document.getElementById('pekeyb').addEventListener('click',function(){ var l=document.getElementById('pekl'); l.hidden=!l.hidden; this.setAttribute('aria-expanded',String(!l.hidden)); });
+// ---------- the studio's photographs: the whole home, each room worth a picture (framed as composeRoom frames it) and the
+// garden, each at a kind hour of the day, with every quality switch on and sharper than the screen. Sent to the studio
+// one by one as JPEG; it keeps them with the site. Everything is put back as it was afterwards.
+function studioRenders(o){
+  o=o||{}; var W=o.w||1500, H=o.h||1000, roles=(ALL.brief&&ALL.brief.roles)||{}, list=[{k:'overview',n:'The whole home',h:15.5}];
+  var HOURS={living:16,reception:16,recdin:16,dining:13,kitchen:11,master:9.5,bed:9.5,kids:10,nursery:10,office:10.5,bath:11,dressing:11,entry:12};
+  (SCENE.rooms||[]).forEach(function(r,i){ if(!r.r||!VIEWS['room'+i])return; var a=(r.r[2]-r.r[0])*(r.r[3]-r.r[1])/1e4, t=roles[r.n]||pfType(r.n);
+    if(a<(t==='bath'?4:6)||/^(corridor|store|wc|laundry|nanny|outdoor)$/.test(t||'')||!t&&a<9)return;
+    list.push({k:'room'+i,n:r.n,t:t,h:HOURS[t]||11,a:a}); });
+  if(list.length>11)list=list.slice(0,1).concat(list.slice(1).sort(function(p,q){ return q.a-p.a; }).slice(0,10));
+  if(VIEWS.garden)list.push({k:'garden',n:'The garden',h:17});
+  if(o.only)list=list.filter(function(v){ return o.only.indexOf(v.k)>-1; });
+  var was={d:state.d,h:state.hour,hq:JSON.parse(JSON.stringify(HQ)),dpr:DPR_MAX,clean:document.documentElement.classList.contains('clean')};
+  (o.hq||['win','glass','shadow','ao','dof']).forEach(function(k){ if(k!=='win'||!LOWEND)hqSet(k,true,true); }); hqSet('dv',false,true);
+  document.documentElement.classList.add('clean');
+  if((o.doors||'closed')!==state.d&&state.d!=='none'){ setKey('d',o.doors||'closed',true); applyState(); }   // doors shut, as a photographer would have them: no leaf across the frame
+  DPR_MAX=Math.min(3,Math.max(was.dpr,W/Math.max(1,innerWidth),H/Math.max(1,innerHeight)));
+  var i=0; draw(true);   // the sharper frame now, so the canvas has its size before the first picture
+  function shot(){ draw(true); var s=renderer.domElement, sw=s.width, sh=s.height, cw=sw, ch=sw*H/W; if(ch>sh){ ch=sh; cw=sh*W/H; }
+    var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d'); g.imageSmoothingQuality='high';
+    g.drawImage(s,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,W,H); dirty=true; return cv.toDataURL('image/jpeg',.86); }
+  function next(){
+    if(i>=list.length){ PHOTO=null; DPR_MAX=was.dpr; HQ_KEYS.forEach(function(k){ hqSet(k,!!was.hq[k],true); }); hqUI();
+      if(!was.clean)document.documentElement.classList.remove('clean'); if(state.d!==was.d){ setKey('d',was.d,true); applyState(); } setHour(was.h); goto('overview'); dirty=true;
+      window.parent.postMessage({studio:'rendered',n:list.length},'*'); return; }
+    var v=list[i]; try{ goto(v.k,1); if(anim){ camera.position.copy(anim.toP); controls.target.copy(anim.toT); anim=null; }
+      if(mode==='eye'){   // as an architectural photographer: a wide lens, the camera at 1.3 m, tilted only a little down
+        var p=camera.position, d=controls.target.clone().sub(p); d.y=0; if(d.lengthSq()<1e-9)d.set(1,0,0); d.normalize();
+        if(v.k==='garden'&&SCENE.garden&&SCENE.garden.length>2){   // from the garden's far corner, across it and back at the home
+          var G=SCENE.garden, gx=0, gy=0; G.forEach(function(q){ gx+=q[0]; gy+=q[1]; }); gx/=G.length; gy/=G.length; var bq=null, bd=-1;
+          G.forEach(function(q){ var L=Math.hypot(gx-q[0],gy-q[1])||1, f=Math.min(.6,90/L), x=q[0]+(gx-q[0])*f, y=q[1]+(gy-q[1])*f, dd=Math.hypot(x-CX,y-CY); if(dd>bd){ bd=dd; bq=[x,y]; } });
+          var gp=P(bq[0],bq[1],0), aim=P(gx*.55+CX*.45,gy*.55+CY*.45,0); p.x=gp.x; p.z=gp.z; d.set(aim.x-p.x,0,aim.z-p.z).normalize(); }
+        p.y=(o.eye||(v.k==='garden'?150:130))*S; d.y=-Math.tan((o.tilt!=null?o.tilt:5)*Math.PI/180); d.normalize();
+        controls.target.copy(p).addScaledVector(d,.05);
+        var rr=(roomAt(p.x/S,p.z/S)||{}).r, small=rr&&Math.min(rr[2]-rr[0],rr[3]-rr[1])<300;   // a small room needs a wider lens to be seen at all
+        PHOTO={hf:(o.lens||(small||v.t==='bath'||v.t==='entry'?84:76))*Math.PI/180,ar:W/H}; setEyeFov(); } else PHOTO=null;
+      controls.update(); setHour(v.h); }catch(e){}
+    renderer.shadowMap.needsUpdate=true; dirty=true;
+    setTimeout(function(){ draw(true); setTimeout(function(){ var url=null; try{ url=shot(); }catch(e){}
+      window.parent.postMessage({studio:'rendering',i:i,n:list.length,k:v.k,name:v.n,kind:v.t||null,hour:v.h,url:url},'*'); i++; next(); },350); },700); }
+  next();
+}
+// ---------- layout options, for the studio: from the owner's brief, the changes to the plan worth weighing, each made as
+// a copy of the plan (as the 2D editor makes one: open it there to change it further), furnished for the brief, and
+// checked with the editor's own checks (every room keeps a way in and its minimum size; a copy that fails is not
+// offered). The façade and the concrete never change. The plan as drawn is always the first option.
+function optKind(n){ var B=ALL.brief||{}; return (B.roles&&B.roles[n])||pfType(n); }
+function optArea(r){ return (r.r[2]-r.r[0])*(r.r[3]-r.r[1])/1e4; }
+function optSep(L,P,Q){   // wall line L stands between rooms P and Q (its faces on theirs), along most of its length
+  var h=L.o==='h', lo=h?1:0, hi=h?3:2, j0=h?0:1, j1=h?2:3;
+  if(!((Math.abs(P.r[hi]-L.c[0])<=3&&Math.abs(Q.r[lo]-L.c[1])<=3)||(Math.abs(Q.r[hi]-L.c[0])<=3&&Math.abs(P.r[lo]-L.c[1])<=3)))return false;
+  var s0=Math.max(P.r[j0],Q.r[j0]), s1=Math.min(P.r[j1],Q.r[j1]); if(s1-s0<60)return false;
+  return Math.min(L.a[1],s1)-Math.max(L.a[0],s0)>=.7*(L.a[1]-L.a[0]); }
+function optOps(T,b,re,need){   // openings of the kinds re on the outline of rectangle b (need: cm of each inside it; else any of it)
+  var n=0; T.lines.forEach(function(L){ var h=L.o==='h', lo=h?b[1]:b[0], hi=h?b[3]:b[2], s0=h?b[0]:b[1], s1=h?b[2]:b[3];
+    if(!(Math.abs(L.c[1]-lo)<=3||Math.abs(L.c[0]-hi)<=3))return;
+    L.ops.forEach(function(op){ var ov=Math.min(op[1],s1)-Math.max(op[0],s0); if(re.test(op[2])&&ov>=(need||1))n++; }); }); return n; }
+function optOpen(T,all){   // the kitchen open to the living or dining room (all: to every living room it meets): the walls between them taken out
+  var K=T.rooms.filter(function(r){ return optKind(r.n)==='kitchen'; })[0], cand=[]; if(!K)return null;
+  T.rooms.forEach(function(X){ if(!/^(living|dining|reception|recdin)$/.test(optKind(X.n)||''))return;
+    var cut=T.lines.filter(function(L){ return !L.lock&&!L.ops.some(function(op){ return op[2]==='win'||op[2]==='gl'; })&&optSep(L,K,X); }), len=0;
+    cut.forEach(function(L){ len+=L.a[1]-L.a[0]; }); if(len>=150)cand.push({X:X,cut:cut,len:len}); });
+  cand.sort(function(p,q){ return q.len-p.len; }); if(!cand.length||(all&&cand.length<2))return null; if(!all)cand=cand.slice(0,1);
+  var rooms=peClone(T.rooms); for(var i=0;i<cand.length;i++){ var X=T.rooms.filter(function(r){ return r.n===cand[i].X.n; })[0]||cand[i].X, Kk=T.rooms.filter(function(r){ return r.n===K.n; })[0]||K;
+    if(!optCut(T,Kk,X,cand[i].cut.filter(function(L){ return peLine(T,L.id); })))return null; T.rooms=peClone(rooms); }
+  T.rooms=rooms;                                           // one space, its rooms: each keeps its name, its furniture and its light
+  return {K:K.n,X:cand[0].X.n,Xs:cand.map(function(c){ return c.X.n; }),len:cand[0].len}; }
+function optCarve(T,nm){   // a room taken from the end of the living room: its own window and door; the living room keeps its light
+  var src=T.rooms.filter(function(r){ return /^(living|reception|recdin)$/.test(optKind(r.n)||''); }).sort(function(p,q){ return optArea(q)-optArea(p); })[0]; if(!src)return null;
+  var r=src.r, W=r[2]-r[0], D=r[3]-r[1], o=W>=D?'v':'h', L0=o==='v'?W:D, S0=o==='v'?D:W, t=10, d0=Math.max(250,Math.ceil(76000/S0/5)*5), best=null;
+  if(S0<240)return null;
+  function clearOf(c){ return !T.lines.some(function(M){ return M.o!==o&&M.ops.some(function(op){ return op[0]<c+t/2+5&&op[1]>c-t/2-5; })&&M.a[0]<=c&&M.a[1]>=c&&
+    (Math.abs(M.c[1]-(o==='v'?r[1]:r[0]))<=3||Math.abs(M.c[0]-(o==='v'?r[3]:r[2]))<=3); }); }   // the new wall lands on solid wall, never across a window or a door
+  [0,1].forEach(function(end){ for(var dep=d0;L0-dep-t>=300&&(L0-dep-t)*S0>=160000&&dep*S0<=140000;dep+=5){ var c=end?(o==='v'?r[2]:r[3])-dep-t/2:(o==='v'?r[0]:r[1])+dep+t/2;
+    var part=o==='v'?(end?[c+t/2,r[1],r[2],r[3]]:[r[0],r[1],c-t/2,r[3]]):(end?[r[0],c+t/2,r[2],r[3]]:[r[0],r[1],r[2],c-t/2]);
+    var rest=o==='v'?(end?[r[0],r[1],c-t/2,r[3]]:[c+t/2,r[1],r[2],r[3]]):(end?[r[0],r[1],r[2],c-t/2]:[r[0],c+t/2,r[2],r[3]]);
+    if(!clearOf(c)||!optOps(T,part,/^(win|gl)$/,60)||!optOps(T,rest,/^(win|gl)$/,60)||optOps(T,part,/^(door|gap)$/))continue;   // light on both sides; nothing else reached through it
+    var sc=optOps(T,rest,/^(win|gl)$/,60)+2*optOps(T,rest,/^gl$/,60)-dep/1000; if(!best||sc>best.sc)best={c:c,part:part,end:end,sc:sc}; break; } });
+  if(!best)return null;
+  var a0=o==='v'?r[1]:r[0], a1=o==='v'?r[3]:r[2], was=peRoomInfo(T)[T.rooms.indexOf(src)].a; if(peAddWall(T,o,best.c,a0,a1,t))return null;
+  var L=T.lines[T.lines.length-1], nr=T.rooms.filter(function(q){ return q.n==='New room'; })[0]; if(!nr)return null; nr.n=nm;
+  function facade(aa){ return T.lines.some(function(M){ return M.o!==L.o&&M.lock&&M.a[0]<=best.c&&M.a[1]>=best.c&&(Math.abs(M.c[1]-aa)<=3||Math.abs(M.c[0]-aa)<=3); }); }
+  var dk=PE.dk; PE.dk=null; var side=best.end?1:-1, e=peAddDoor(T,L,facade(a0)&&!facade(a1)?a1-55:a0+55,side); if(e)e=peAddDoor(T,L,(a0+a1)/2,side); PE.dk=dk; if(e)return null;
+  return {part:best.part,wall:peLineRect(L),room:nm,from:src.n,was:was}; }
+function optPlan(T){   // the copy as plan records (apartment.json): each wall line with its openings, the doors, the rooms
+  var walls=[], doors=[], rooms=[];
+  T.lines.forEach(function(L){ var b=peLineRect(L), w={box:b,openings:L.ops.map(function(op){ return [op[0],op[1]]; })}; if(L.nw)w.cls='wall neww'; walls.push(w); });
+  T.doors.forEach(function(d){ var p=peDoorPts(T,d); doors.push({hinge:p.hinge,leaf:p.leaf,end:p.shut,cls:d.cls||'door'}); });
+  T.rooms.forEach(function(q){ rooms.push({name:q.n,rect:q.r.slice()}); });
+  return {walls:walls,doors:doors,rooms:rooms,zones:(T.zones||[]).map(function(z){ return {use:z.k,box:z.r.slice()}; })}; }   // the floors, closed over where a wall came out
+function optShot(W,H){ goto('overview',1); anim=null; var b=SCENE.bounds||[0,0,1200,1200], sp=Math.max(b[2]-b[0],b[3]-b[1]);   // straight down, the plan's top at the top
+  camera.position.copy(P(CX,CY+.12*sp,1.25*sp)); controls.target.copy(P(CX,CY,0)); controls.update();
+  renderer.shadowMap.needsUpdate=true; draw(true); var s=renderer.domElement, sw=s.width, sh=s.height, cw=sw, ch=sw*H/W; if(ch>sh){ ch=sh; cw=sh*W/H; }
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d'); g.drawImage(s,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,W,H); dirty=true; return cv.toDataURL('image/jpeg',.84); }
+function optSay(touch,f){ f.touch=touch; return f; }   // what a change says once made, and the rooms it touches (only they are furnished again)
+function optTidy(only){   // a piece the checks flag (no room in front of the hob, a door that can't open): the room's set tried another way round, or another set
+  var T=peT(), B=ALL.brief||{}, tries=0;
+  function inR(q,ri){ var p=fList().filter(function(x){ return x.id===q.pc; })[0], r=T.rooms[ri].r; return p&&p.x>r[0]&&p.x<r[2]&&p.y>r[1]&&p.y<r[3]; }
+  function bad(){ return peWarnings(T).filter(function(q){ return !q.base&&q.pc&&/^(front|over|swing|slide|win|thru)$/.test(q.k); }); }
+  var W=bad(); if(only)W=W.filter(function(q){ return T.rooms.some(function(r,i){ return only.indexOf(r.n)>-1&&inR(q,i); }); });
+  while(W.length&&tries<4){ tries++; var ri=-1; T.rooms.forEach(function(r,i){ if(ri<0&&inR(W[0],i))ri=i; }); if(ri<0)break;
+    var ty=pfTy(T,ri), sets=[(B.sets||{})[T.rooms[ri].n]].concat((PF_STY[ty]||[]).map(function(x){ return x[0]; })).filter(function(x,i,a){ return x&&a.indexOf(x)===i; }), fixed=false;
+    if(!sets.length)sets=[undefined];
+    for(var si=0;si<sets.length&&!fixed;si++)for(var v=0;v<4&&!fixed;v++){ var Pp=pfPropose(T,ri,'replace',v,sets[si]); if(!Pp.pieces.length)continue;
+      Pp.md='replace'; pfDo(function(){ pfApply(Pp,ri,'o'+tries+si+v); }); fixed=!bad().some(function(q){ return inR(q,ri); }); }
+    W=bad(); if(only)W=W.filter(function(q){ return T.rooms.some(function(r,i){ return only.indexOf(r.n)>-1&&inR(q,i); }); }); if(!fixed)break; }
+  return W; }
+function optMerge(T,nm){   // two small bedrooms side by side become one: the wall between them taken out
+  var BR=/^(bed|kids|nursery|office)$/, best=null;
+  T.rooms.forEach(function(P){ if(!BR.test(optKind(P.n)||'')||optArea(P)>14.5)return; T.rooms.forEach(function(Q){ if(Q===P||!BR.test(optKind(Q.n)||'')||optArea(Q)>14.5)return;
+    var cut=T.lines.filter(function(L){ return !L.lock&&!L.ops.some(function(op){ return op[2]==='win'||op[2]==='gl'; })&&optSep(L,P,Q); }); if(!cut.length)return;
+    var h=cut[0].o==='h', j0=h?0:1, j1=h?2:3; if(Math.abs(P.r[j0]-Q.r[j0])>15||Math.abs(P.r[j1]-Q.r[j1])>15)return;   // lined up: one room, not an L
+    var len=0; cut.forEach(function(L){ len+=Math.min(L.a[1],Math.min(P.r[j1],Q.r[j1]))-Math.max(L.a[0],Math.max(P.r[j0],Q.r[j0])); });
+    if(len<.85*(Math.min(P.r[j1],Q.r[j1])-Math.max(P.r[j0],Q.r[j0])))return;   // the whole wall between them can come out
+    var ar=optArea(P)+optArea(Q); if(!best||ar<best.a)best={P:P,Q:Q,cut:cut,a:ar}; }); });
+  if(!best)return null; var P=best.P, Q=best.Q, pn=P.n, qn=Q.n; if(!optCut(T,P,Q,best.cut))return null;
+  var m=T.rooms.filter(function(r){ return r.n===pn+' + '+qn||r.n===qn+' + '+pn; })[0]; if(!m)return null; m.n=nm||pn; delete m.o;
+  return {P:pn,Q:qn,room:m.n,was:[best.P,best.Q]}; }
+function optCut(T,P,Q,cut){   // the walls between rooms P and Q taken out: only the stretch between them; their ends stay, inside the walls they meet
+  var ends=[], gone=[];
+  cut.forEach(function(L){ var h=L.o==='h', s0=Math.max(P.r[h?0:1],Q.r[h?0:1]), s1=Math.min(P.r[h?2:3],Q.r[h?2:3]);
+    if(L.a[0]<s0-.5)ends.push({o:L.o,c:L.c.slice(),a:[L.a[0],s0]}); if(L.a[1]>s1+.5)ends.push({o:L.o,c:L.c.slice(),a:[s1,L.a[1]]}); });
+  for(var i=0;i<cut.length;i++){ var L=peLine(T,cut[i].id); if(!L||peDelWall(T,L))return false; }
+  ends.forEach(function(e){ T.lines.push({id:T.nid++,o:e.o,c:e.c,a:e.a,ops:[],src:[]}); }); return true; }
+function optDress(T){   // a walk-in dressing across one end of the main bedroom, open to it: a side with no window and no door
+  var M=T.rooms.filter(function(r){ return optKind(r.n)==='master'; }).sort(function(p,q){ return optArea(q)-optArea(p); })[0]; if(!M||optArea(M)<17.5)return null;
+  if(T.rooms.some(function(r){ return optKind(r.n)==='dressing'; }))return null;
+  var r=M.r, t=10, dep=160, best=null, was=peRoomInfo(T)[T.rooms.indexOf(M)].a;
+  [0,1,2,3].forEach(function(sd){ var o=sd%2===0?'v':'h', S=o==='v'?r[3]-r[1]:r[2]-r[0], c=sd===0?r[0]+dep+t/2:sd===2?r[2]-dep-t/2:sd===1?r[1]+dep+t/2:r[3]-dep-t/2;
+    if(S<200||S>480)return;
+    var part=sd===0?[r[0],r[1],c-t/2,r[3]]:sd===2?[c+t/2,r[1],r[2],r[3]]:sd===1?[r[0],r[1],r[2],c-t/2]:[r[0],c+t/2,r[2],r[3]];
+    var rest=sd===0?[c+t/2,r[1],r[2],r[3]]:sd===2?[r[0],r[1],c-t/2,r[3]]:sd===1?[r[0],c+t/2,r[2],r[3]]:[r[0],r[1],r[2],c-t/2];
+    if(Math.min(rest[2]-rest[0],rest[3]-rest[1])<300||(rest[2]-rest[0])*(rest[3]-rest[1])<120000)return;
+    if(optOps(T,part,/^(win|gl|door|gap)$/)||!optOps(T,rest,/^(win|gl)$/,60))return;
+    var lo=o==='v'?r[1]:r[0], hi=o==='v'?r[3]:r[2];
+    if(T.lines.some(function(Mm){ return Mm.o!==o&&Mm.ops.some(function(op){ return op[0]<c+t/2+5&&op[1]>c-t/2-5; })&&Mm.a[0]<=c&&Mm.a[1]>=c&&(Math.abs(Mm.c[1]-lo)<=3||Math.abs(Mm.c[0]-hi)<=3); }))return;
+    if(!best||S<best.S)best={sd:sd,o:o,c:c,S:S,lo:lo,hi:hi}; });
+  if(!best)return null;
+  if(peAddWall(T,best.o,best.c,best.lo,best.hi,t))return null;
+  var L=T.lines[T.lines.length-1], nr=T.rooms.filter(function(q){ return q.n==='New room'; })[0]; if(!nr)return null; nr.n='Dressing';
+  function facade(aa){ return T.lines.some(function(Mm){ return Mm.o!==L.o&&Mm.lock&&Mm.a[0]<=best.c&&Mm.a[1]>=best.c&&(Math.abs(Mm.c[1]-aa)<=3||Math.abs(Mm.c[0]-aa)<=3); }); }
+  var dk=PE.dk; PE.dk='open'; var e=peAddDoor(T,L,facade(best.lo)&&!facade(best.hi)?best.hi-55:best.lo+55,best.sd>=2?-1:1); if(e)e=peAddDoor(T,L,(best.lo+best.hi)/2,1); PE.dk=dk; if(e)return null;   // an opening, no door: it swings into nothing
+  return {room:M.n,was:was}; }
+function studioOptions(o){
+  if(o.answers)ALL.answers=o.answers; if(o.plan)ALL.brief=o.plan; ALL.inStudio=true;   // the studio's answers so far, and what they decide room by room
+  var B=ALL.answers||{}, R0=(ALL.brief||{}).roles||{}, base=ALL.default, pri=B.priorities||[], kids=+(B.kids||0), out=[], fam=B.household==='family'||B.household==='extended';
+  var roles=Object.keys(R0).map(function(n){ return R0[n]; }), office=roles.indexOf('office')>-1, kidRooms=roles.filter(function(k){ return k==='kids'||k==='nursery'; }).length;
+  var young=(B.ages||[]).length&&(B.ages||[]).every(function(a){ return a==='baby'||a==='small'; }), share=fam&&kids>=2&&(pri.indexOf('play')>-1||young);
+  var needRoom=(B.work==='one'||B.work==='two')&&!office?'Study':fam&&kids>kidRooms&&!share?'Bedroom 3':B.guests==='stay'&&roles.indexOf('bed')<0?'Guest room':null;
+  if(needRoom==='Bedroom 3'){ var bi=3; while((SCENE.rooms||[]).some(function(r){ return r.n==='Bedroom '+bi; }))bi++; needRoom='Bedroom '+bi; }
+  var spare=roles.filter(function(k){ return /^(bed|kids|nursery|office)$/.test(k); }).length-((share?1:fam?kids:0)+(B.work==='one'||B.work==='two'?1:0)+(B.guests==='stay'?1:0));
+  var whyOpen=[]; if(B.cook==='daily'||B.cook==='host')whyOpen.push('whoever cooks stays part of the room'); if(B.guests==='friends'||B.guests==='stay'||pri.indexOf('host')>-1)whyOpen.push('easier to host: the kitchen joins the evening');
+  if(kids&&(B.ages||[]).some(function(a){ return a==='baby'||a==='small'; }))whyOpen.push('you can see the children while you cook'); if(pri.indexOf('light')>-1)whyOpen.push('the kitchen shares the living room\'s light');
+  var roomWord=needRoom==='Study'?'a study':/^Bedroom/.test(needRoom||'')?'a third bedroom':'a guest room';
+  // the kinds of change: each says what it does, why your answers point to it, and what to keep in mind, once made
+  var KINDS=[
+    {k:'open',single:'Open kitchen',short:'an open kitchen',why:whyOpen,score:whyOpen.length,wall:1,f:function(T){ var i=optOpen(T); if(!i)return null;
+      return optSay([i.K,i.X],function(T,RI){ var a=0; T.rooms.forEach(function(r,j){ if(r.n===i.K||r.n===i.X)a+=RI[j].a; }); return {what:['The wall between '+i.K+' and '+i.X+' comes out: one space of '+a.toFixed(1)+' m².'],mind:['Cooking smells reach the living room: a good extractor hood matters.']}; }); }},
+    {k:'openall',single:'One open living space',short:'one open living space',why:whyOpen.concat(pri.indexOf('light')>-1||B.guests==='friends'||B.guests==='stay'?['one long space from the kitchen to every living room: light and views right through']:[]),score:whyOpen.length+(pri.indexOf('light')>-1?1:.5),wall:1,f:function(T){ var i=optOpen(T,true); if(!i)return null;
+      return optSay([i.K].concat(i.Xs),function(T,RI){ var a=0; T.rooms.forEach(function(r,j){ if(r.n===i.K||i.Xs.indexOf(r.n)>-1)a+=RI[j].a; }); var L=i.Xs.slice(0,-1).join(', ')+' and '+i.Xs[i.Xs.length-1];
+        return {what:['The walls from '+i.K+' to '+L+' come out: one space of '+a.toFixed(1)+' m².'],mind:['Cooking smells reach every living room: a good extractor hood matters.']}; }); }},
+    needRoom&&{k:'carve',single:'With '+roomWord,short:roomWord,score:2,why:needRoom==='Study'?['a door to close while you work: calls and focus away from the living room']:/^Bedroom/.test(needRoom)?['each child gets a room of their own']:['guests get a room of their own'],
+      f:function(T){ var i=optCarve(T,needRoom); if(!i)return null; return optSay([i.room,i.from],function(T,RI){ var ni=T.rooms.findIndex(function(r){ return r.n===i.room; }), si=T.rooms.findIndex(function(r){ return r.n===i.from; });
+        return {what:['A new wall and door make '+i.room+', '+RI[ni].a.toFixed(1)+' m², at the end of '+i.from+', with its own window.'],mind:[i.from+' goes from '+i.was.toFixed(1)+' to '+RI[si].a.toFixed(1)+' m².']}; }); }},
+    spare>=1&&{k:'merge',single:share?'One big children\'s room':'One larger bedroom',short:share?'one big children\'s room':'one larger bedroom',score:share&&pri.indexOf('play')>-1?2:share?1.5:1,wall:1,
+      why:share?['the children share one big room, with the floor free to play']:['one generous bedroom instead of two small ones you don\'t both need'],
+      f:function(T){ var i=optMerge(T,share?'Children\'s room':null); if(!i)return null; return optSay([i.room],function(T,RI){ var mi=T.rooms.findIndex(function(r){ return r.n===i.room; });
+        return {what:[i.P+' and '+i.Q+' become one room of '+RI[mi].a.toFixed(1)+' m²: the wall between them comes out.'],mind:['One bedroom fewer: the home counts '+T.rooms.filter(function(r){ return /^(master|bed|kids|nursery)$/.test(optKind(r.n)||''); }).length+' bedrooms.']}; }); }},
+    (pri.indexOf('storage')>-1||pri.indexOf('calm')>-1)&&{k:'dress',single:'With a walk-in dressing',short:'a walk-in dressing',score:pri.indexOf('storage')>-1?2:1,
+      why:pri.indexOf('storage')>-1?['clothes and cases out of the bedroom: a walk-in dressing holds them all']:['the bedroom stays calm: wardrobes go behind a wall'],
+      f:function(T){ var i=optDress(T); if(!i)return null; return optSay([i.room,'Dressing'],function(T,RI){ var di=T.rooms.findIndex(function(r){ return r.n==='Dressing'; }), mi=T.rooms.findIndex(function(r){ return r.n===i.room; });
+        return {what:['A wall across one end of '+i.room+' makes a walk-in dressing of '+RI[di].a.toFixed(1)+' m², open to the room.'],mind:[i.room+' goes from '+i.was.toFixed(1)+' to '+RI[mi].a.toFixed(1)+' m².']}; }); }}
+  ].filter(Boolean);
+  var W0=o.w||900, H0=o.h||600, was=LAYOUT, cl=document.documentElement.classList.contains('clean'); document.documentElement.classList.add('clean');
+  setLayout(base); out.push({id:base,name:'As drawn',what:['The plan exactly as your architect drew it.'],why:[],mind:[],img:optShot(W0,H0),warn:[],plan:null});
+  function make(name,ks,score){   // a copy of the plan with these changes made, furnished and checked; null if a change can't be made or a check fails
+    var T=peFromPlan(base), says=[]; for(var i=0;i<ks.length;i++){ var sy=null; try{ sy=ks[i].f(T); }catch(e){ sy=null; } if(!sy)return null; says.push(sy); }
+    var n=1; while(ALL.layouts['copy-'+base+'-'+n])n++; var c={id:'copy-'+base+'-'+n,from:base,name:name,at:new Date().toISOString()}; CPS.push(c); cpReg(c); if(typeof cpBtn==='function')cpBtn(c);
+    var touch=[]; says.forEach(function(sy){ touch=touch.concat(sy.touch||[]); });
+    var inT=function(x,y){ return T.rooms.some(function(r){ return touch.indexOf(r.n)>-1&&x>=r.r[0]-15&&x<=r.r[2]+15&&y>=r.r[1]-15&&y<=r.r[3]+15; }); };
+    furn[c.id]=(furn[base]||[]).filter(function(q){ return !q.gone&&!inT(q.x,q.y); }).map(function(q){ return JSON.parse(JSON.stringify(q)); });   // the rest of the home keeps its furniture
+    PE_T[c.id]=T; peSync(c.id); setLayout(c.id); try{ pfAutoAll(touch); optTidy(touch); fSync(); }catch(e){}
+    var Wn=peWarnings(peT()).filter(function(q){ return !q.base&&(q.k==='room'||q.k==='noway'||q.x==null||inT(q.x,q.y)); }); if(Wn.some(function(q){ return q.k==='room'||q.k==='noway'; })){ cpDrop(c.id); return null; }   // fails a check: not offered
+    var RI=peRoomInfo(T), what=[], why=[], mind=[]; says.forEach(function(sy){ var t=sy(T,RI); what=what.concat(t.what); mind=mind.concat(t.mind); }); ks.forEach(function(k){ why=why.concat(k.why); });
+    if(ks.some(function(k){ return k.wall; }))mind.push('Ask a structural engineer before any wall comes out.');
+    return {id:c.id,name:name,what:what,why:why,mind:mind,score:score,img:optShot(W0,H0),warn:Wn.map(function(q){ return q.t; }).slice(0,4),plan:optPlan(T),
+      rooms:T.rooms.map(function(r,i){ return {n:r.n,a:Math.round(RI[i].a*10)/10}; }),pieces:fList().filter(function(q){ return !q.gone; }).length}; }
+  var singles=[]; KINDS.forEach(function(k){ var op=make(k.single,[k],k.score); if(op){ op.k=k; singles.push(op); } });
+  var rk=singles.filter(function(q){ return q.score>0; }).sort(function(p,q){ return q.score-p.score; }), cands=singles.slice(), top=rk.slice(0,1);
+  rk.slice(1).forEach(function(q){ if(top.length<2&&!(/^open/.test(q.k.k)&&/^open/.test(top[0].k.k)))top.push(q); });   // two that go together (not two ways of opening the kitchen)
+  if(top.length===2){ var a=top[0].k, b=top[1].k, nm=a.short.charAt(0).toUpperCase()+a.short.slice(1)+' and '+b.short, cb=make(nm,[a,b],a.score+b.score+.5); if(cb)cands.push(cb); }   // the two your answers point to most, together
+  cands.sort(function(p,q){ return q.score-p.score; }).slice(4).forEach(function(q){ cpDrop(q.id); });   // four at most, besides the plan as drawn
+  cands=cands.slice(0,4); cands.forEach(function(q){ delete q.k; out.push(q); });
+  if(!cl)document.documentElement.classList.remove('clean'); setLayout(was in ALL.layouts?was:base); goto('overview',1);
+  if(out[1]&&out[1].score>0)out[1].pick=true;   // the one the brief points to
+  return out; }
+window.addEventListener('message',function(ev){ var d=ev.data||{}; if(!d.studio||ev.source!==window.parent)return;   // the studio, around this page
+  if(d.studio==='style'&&typeof finStyle==='function'){ finStyle(d.id); return; }
+  if(d.studio==='view'){ try{ goto(d.v||'overview'); }catch(e){} return; }   // the studio opens on the whole home, from above
+  if(d.studio==='renders'){ studioRenders(d); return; }   // the studio's photographs
+  if(d.studio==='options'){ var ol=[]; try{ ol=studioOptions(d); }catch(e){ ol=[]; } window.parent.postMessage({studio:'options',list:ol},'*'); return; }   // the layout options
+  if(d.studio==='layout'){ if(ALL.layouts[d.id]){ setLayout(d.id); goto('overview'); } return; }   // show one of them
+  if(d.studio==='edit2d'){ if(ALL.layouts[d.id]){ setLayout(d.id); peOpen(true); } return; }   // change it further, in the 2D editor
+  if(d.studio==='optplan'){ var oc=cpIs(d.id), oT=oc?(PE_T[d.id]||peFromPlan(d.id)):null; if(PE.on&&LAYOUT===d.id){ peOpen(false); }   // the copy as it stands now, edits and all
+    window.parent.postMessage({studio:'optplan',id:d.id,plan:oT?optPlan(oT):null,warn:oT?peWarnings(oT).filter(function(q){ return !q.base; }).map(function(q){ return q.t; }).slice(0,6):[]},'*'); return; }
+  if(d.studio==='furnish'){ var r=pfAutoAll(); fSync(); window.parent.postMessage({studio:'furnished',rooms:r.rooms,notes:r.notes,pieces:JSON.parse(JSON.stringify(fList().filter(function(q){ return !q.gone&&q.t.charAt(0)!=='@'; }).map(function(q){ return {t:q.t,x:q.x,y:q.y,r:q.r||0,w:q.w,d:q.d}; })))},'*'); } });
 function peTo2D(){ if(PE_PLANPG&&!PE.on&&!(window.claude&&window.claude.use)){ location.href=PE_PLANPG+'?edit='+encodeURIComponent(LAYOUT); return; } peOpen(!PE.on); }   // inside Claude the 2D stays here, where every change also reaches the store; the plan page beside it shares the same copies
 document.getElementById('pe3d').addEventListener('click',function(){ if(PE_EMB){ peDone(); return; } peOpen(false); });
 document.getElementById('z2d').addEventListener('click',peTo2D);
@@ -5586,7 +5812,7 @@ var p0=VIEWS.overview; camera.position.copy(P(p0.pos[0],p0.pos[1],p0.pos[2])); c
 var h0=(location.hash||'').slice(1);
 setKey('fu',LAYOUT==='existing'?'none':'all',false);
 resize();
-goto(VIEWS[h0]?h0:ALL.preview?'overview':'entrance');                          // opens standing at the main door, true size
+goto(VIEWS[h0]?h0:ALL.preview||ALL.brief?'overview':'entrance');                          // opens standing at the main door, true size
 if(anim){camera.position.copy(anim.toP); controls.target.copy(anim.toT); anim=null;}
 if(SHARE)applyCam(SHARE);
 applyState();
@@ -5595,6 +5821,7 @@ if(renderer.compileAsync){ try{ await Promise.race([renderer.compileAsync(scene,
 progress(1,'Ready');
 var ld=document.getElementById('loading'); if(ld){ ld.classList.add('done'); setTimeout(function(){ ld.remove(); },700); }
 window.AZAD_READY=true;
+if(Q.get('expose')==='1')window.APT_DEBUG={composeRoom:composeRoom,roomAt:roomAt,viewObstacles:viewObstacles,assessView:assessView,resolveView:resolveView,VIEWS:VIEWS,SCENE:SCENE,P:P,EYE:EYE,fList:fList,fFoot:fFoot,goto:goto,studioOptions:studioOptions,pfPropose:pfPropose,peT:peT,PF_STY:PF_STY,optPlan:optPlan,optCarve:optCarve,optMerge:optMerge,optDress:optDress,optOps:optOps,peLineRect:peLineRect,peFromPlan:peFromPlan,ALL:ALL,camera:camera,scene:scene,T:T};   // for tests
 try{ peIndex(LAYOUT); }catch(e){}
 if(new URLSearchParams(location.search).get('edit')==='1'||location.hash==='#edit')(function go(n){ setTimeout(function(){ if(document.getElementById('cpch'))return; if(!PE.on)peOpen(true); if(!PE.on&&!document.getElementById('cpch')&&n<8)go(n+1); },n?250:120); })(0);   // from the plan page's Edit in 2D
 adapt.t0=performance.now(); renderer.setAnimationLoop(loop);
