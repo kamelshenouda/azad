@@ -54,7 +54,7 @@ label .tb{display:none}
 </main>
 <script>
 (function(){
-  var PLANS=[['existing','As built'],['p1','Proposal 1'],['c','Rev 3.1 · open kitchen'],['d','Rev 4 · open plan']];
+  var PLANS=[['existing','As built'],['p1','Proposal 1'],['c','Rev 3.1 · open kitchen'],['d','Rev 4 · open plan'],['p5','Rev 5 · arches']];
   var Q=new URLSearchParams(location.search), A=Q.get('a')||'existing', B=Q.get('b')||'p1';
   var fa=document.getElementById('fa'), fb=document.getElementById('fb'), pa=document.getElementById('pa'), pb=document.getElementById('pb'), link=document.getElementById('link');
   [pa,pb].forEach(function(s,i){ PLANS.forEach(function(p){ var o=document.createElement('option'); o.value=p[0]; o.textContent=p[1]; s.appendChild(o); }); s.value=i?B:A; });
