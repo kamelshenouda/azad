@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Choose your layout · AZAD</title>
+<meta name="description" content="Four layouts of a 195 m² apartment with a garden: the same view in each, what differs, and six questions that find the one that fits.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&display=swap">
+<style>
+:root{--paper:#F2F1ED;--sheet:#FBFAF7;--ink:#1D2125;--muted:#5C6267;--line:#D8D5CF;--edge:#A9A49B;--accent:#2E5A74;--accent-ink:#fff;--tint:#E3ECF1;--good:#3F6B4A;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#131517;--sheet:#1A1D20;--ink:#E8E6E1;--muted:#A3A9AE;--line:#34383C;--edge:#5A6066;--accent:#8DB6D1;--accent-ink:#0F1418;--tint:#1F2C35;--good:#9CC5A6}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#131517;--sheet:#1A1D20;--ink:#E8E6E1;--muted:#A3A9AE;--line:#34383C;--edge:#5A6066;--accent:#8DB6D1;--accent-ink:#0F1418;--tint:#1F2C35;--good:#9CC5A6}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--display);-webkit-text-size-adjust:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 140px}
+nav.site{display:flex;flex-wrap:wrap;gap:0 18px;padding-block:6px;border-bottom:1px solid var(--line);font:500 14px var(--display)}
+nav.site a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav.site a:first-child{color:var(--ink);font-weight:600} nav.site a:hover{color:var(--accent)} nav.site a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+h1{font:600 clamp(28px,4.2vw,46px)/1.12 var(--display);letter-spacing:-.02em;margin:clamp(28px,5vw,56px) 0 12px;text-wrap:balance}
+h2{font:600 clamp(21px,2.4vw,28px)/1.2 var(--display);letter-spacing:-.01em;margin:clamp(48px,6vw,76px) 0 8px}
+.lead{max-width:60ch;margin:0;color:var(--muted)}
+button{font:inherit;color:inherit} a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:44px;font:600 14px var(--display);color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:28px 0 18px;color:var(--muted);font-size:14px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(16px,2vw,28px);list-style:none;margin:0;padding:0}
+.lay{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.lay.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.shot{position:relative;aspect-ratio:3/2;background:var(--line);display:block;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot.plan{background:#FBFAF7} .shot.plan img{object-fit:contain;padding:10px}
+.tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tx h3{margin:0;font:600 20px/1.25 var(--display)} .tx p{margin:0;font-size:15px;color:var(--muted)}
+.fit{font:600 14px/1.45 var(--display);color:var(--good)} .fit small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:auto;padding-top:8px;font-size:14px}
+.acts a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center} .acts a:hover{text-decoration:underline}
+.pick{border:1px solid var(--edge);background:none;border-radius:999px;min-height:44px;padding:0 20px;font:600 14px var(--display);cursor:pointer}
+.pick:hover{border-color:var(--accent);color:var(--accent)} .pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.q{border:0;margin:0;padding:18px 20px;background:var(--sheet);border-radius:14px;min-width:0}
+.q legend{float:left;width:100%;padding:0 0 10px;font:600 16px/1.4 var(--display)} .q legend+*{clear:both}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 -12px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.45}
+.q label:hover{background:var(--tint)} .q input{accent-color:var(--accent);width:18px;height:18px;margin:2px 0 0;flex:none} .q label small{display:block;color:var(--muted);font-size:13.5px}
+.ans{margin:18px 0 0;padding:18px 20px;border-radius:14px;background:var(--tint);font-size:15.5px} .ans b{font-weight:600} .ans button{border:0;background:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;min-height:44px}
+.tw{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid var(--line)} thead th{border-top:0;font:600 15px var(--display)} tbody th{font-weight:600;width:17%;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted);max-width:75ch;margin-top:14px}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--sheet);border-top:1px solid var(--line);padding:10px clamp(16px,3vw,40px) calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.tray.up{transform:none;visibility:visible} .tray div{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.tray p{margin:0;flex:1 1 240px;font-size:15px} .tray p small{display:block;color:var(--muted);font-size:13px} .tray a{font:600 14px var(--display);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tray button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;min-height:44px;padding:0 22px;font:600 14px var(--display);cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1500px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fit.no{color:var(--muted)}
+@media (max-width:760px){nav.site{flex-wrap:nowrap;gap:0;justify-content:space-between;font-size:12.5px;letter-spacing:-.01em}.qs{grid-template-columns:minmax(0,1fr)}
+  .four{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none} .lay{flex:0 0 86%;scroll-snap-align:center}
+  .seg{display:flex;margin-inline:-16px;border-radius:0;border-inline:0;padding-inline:12px} .seg button{padding:0 14px} .bar{margin-top:20px} .bar>span{order:2}
+  table,thead,tbody,tr,th,td{display:block;min-width:0;width:auto!important} thead{display:none} .tw{overflow:visible;background:none;border:0} tbody tr{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  th,td{border:0;padding:0} tbody th{color:var(--ink);font-size:16px;margin-bottom:8px} td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:6px 0} td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <nav class="site" aria-label="Site"><a href="index.html">← AZAD</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="choose.html" aria-current="page">Choose</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
+  <h1>Which one is home?</h1>
+  <p class="lead">Four layouts on the same walls and the same garden. Look at the same view in each, answer what you care about, and pick. Nothing is final until you say so.</p>
+
+  <div class="bar"><div class="seg" role="group" aria-label="The same view in all four layouts" id="views">
+    <button type="button" data-v="entrance" aria-pressed="true">From the front door</button><button type="button" data-v="kitchen" aria-pressed="false">Kitchen</button><button type="button" data-v="living" aria-pressed="false">Living room</button><button type="button" data-v="master" aria-pressed="false">Master bedroom</button><button type="button" data-v="plan" aria-pressed="false">Plan</button></div>
+    <span id="same">The same spot in all four, from the 3D model.</span></div>
+  <ul class="four" id="four"></ul>
+  <p class="note">Proposal 1 has its kitchen, dining, utility and foyer designed; its living room and bedrooms aren't furnished yet, so they look empty here. Rev 5 is the same plan, furnished.</p>
+
+  <h2 id="questions">Six choices that decide it</h2>
+  <p class="lead">These are the only things that really separate the four. Skip any that don't matter to you.</p>
+  <form class="qs" id="qs"></form>
+  <div class="ans" id="ans" aria-live="polite">Answer one and I'll show which layouts fit.</div>
+
+  <h2>What differs, side by side</h2>
+  <div class="tw"><table><thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">Proposal 1</th><th scope="col">Rev 3.1</th><th scope="col">Rev 4</th><th scope="col">Rev 5 · Arches</th></tr></thead><tbody><tr><th scope="row">Kitchen</th><td data-l="Proposal 1">15.11 m²</td><td data-l="Rev 3.1">13.06 m²</td><td data-l="Rev 4">15.11 m²</td><td data-l="Rev 5">15.11 m²</td></tr><tr><th scope="row">Kitchen island</th><td data-l="Proposal 1">3.00 × 1.00 m, with an oak breakfast bar</td><td data-l="Rev 3.1">2.10 × 0.95 m</td><td data-l="Rev 4">3.10 × 1.45 m</td><td data-l="Rev 5">3.00 × 1.00 m, with an oak breakfast bar</td></tr><tr><th scope="row">Can the kitchen close?</th><td data-l="Proposal 1">No</td><td data-l="Rev 3.1">Yes: seven sliding fluted-glass panels</td><td data-l="Rev 4">No</td><td data-l="Rev 5">No</td></tr><tr><th scope="row">Living room</th><td data-l="Proposal 1">21.15 m²</td><td data-l="Rev 3.1">20.13 m²</td><td data-l="Rev 4">21.15 m²</td><td data-l="Rev 5">21.15 m²</td></tr><tr><th scope="row">Laundry or utility</th><td data-l="Proposal 1">3.58 m²</td><td data-l="Rev 3.1">7.15 m²</td><td data-l="Rev 4">3.58 m²</td><td data-l="Rev 5">3.58 m²</td></tr><tr><th scope="row">Front door</th><td data-l="Proposal 1">A foyer, with satin sliding glass to screen it</td><td data-l="Rev 3.1">Straight in to the dining and reception</td><td data-l="Rev 4">Straight in to the dining and reception</td><td data-l="Rev 5">A foyer, framed by a 1.24 m arch</td></tr><tr><th scope="row">To the bedrooms</th><td data-l="Proposal 1">A door</td><td data-l="Rev 3.1">A door</td><td data-l="Rev 4">A door</td><td data-l="Rev 5">An open arch</td></tr><tr><th scope="row">Master bedroom · dressing · bath</th><td data-l="Proposal 1">16.94 · 7.31 · 5.12 m²</td><td data-l="Rev 3.1">19.10 · 5.95 · 4.17 m²</td><td data-l="Rev 4">19.10 · 5.95 · 4.17 m²</td><td data-l="Rev 5">16.94 · 7.31 · 5.12 m²</td></tr><tr><th scope="row">Dressing</th><td data-l="Proposal 1">Open to the bedroom</td><td data-l="Rev 3.1">Its own room</td><td data-l="Rev 4">Open to the bedroom</td><td data-l="Rev 5">Open to the bedroom</td></tr><tr><th scope="row">Nanny’s room</th><td data-l="Proposal 1">Through the laundry</td><td data-l="Rev 3.1">Its own door</td><td data-l="Rev 4">Its own door</td><td data-l="Rev 5">Through the laundry</td></tr><tr><th scope="row">Look</th><td data-l="Proposal 1">Oak and white, black cylinder lights</td><td data-l="Rev 3.1">Oak slats, fluted glass, domed pendants</td><td data-l="Rev 4">Oak slats, domed pendants</td><td data-l="Rev 5">Limewash, travertine, clay and cement</td></tr><tr><th scope="row">Furnished in the model</th><td data-l="Proposal 1">Kitchen, dining, laundry and foyer</td><td data-l="Rev 3.1">The whole home and the garden</td><td data-l="Rev 4">The whole home and the garden</td><td data-l="Rev 5">The whole home</td></tr></tbody></table></div>
+  <p class="note">The same in all four: the façade, the garden doors and windows, the columns, both smaller bedrooms and the guest bathroom's place. Each one takes out the kitchen's walls to the living room and the reception, so each needs the structural engineer's sign-off. Areas are width × length from the model. A glass garden room can be added to Proposal 1: <a href="renders.html#glass-room">see it</a>.</p>
+</div>
+<div class="tray" id="tray"><div><p id="trayt"></p><a id="cmp" href="compare.html">Compare it side by side</a><button type="button" id="copy">Copy my choice</button></div></div>
+<script>
+(function(){
+  var L=[['p1','Proposal 1','proposal-1','The architect’s plan. Kitchen, living, reception and foyer become one open space, with a satin-glass door that can screen the entrance.'],
+    ['c','Rev 3.1 · Open kitchen','rev-3-1','The kitchen opens or closes with fluted-glass panels, and gives up some width to a large utility room.'],
+    ['d','Rev 4 · Open plan','rev-4','Nothing closes the kitchen or the family room. The largest island, and a nanny’s room with its own door.'],
+    ['p5','Rev 5 · Arches','rev-5-arches','Proposal 1’s walls with three round arches, limewash and travertine. The softest look, with no door between the living room and the bedrooms’ corridor.']];
+  var Q=[['kitchen','Should the kitchen be able to close, for smells and noise?',[['Yes, with glass panels','c','it can close with glass panels'],['No, always open','p1 d p5','the kitchen stays open']]],
+    ['door','What should you see when the front door opens?',[['A foyer I can screen','p1','a satin-glass door screens the home'],['A glimpse through an arch','p5','an arch frames the kitchen and reception'],['The whole space at once','c d','you walk straight into the dining and reception']]],
+    ['corridor','Between the living room and the bedrooms?',[['A door that closes','p1 c d','a door closes the bedrooms off'],['An open round arch','p5','open arches, so sound and smells travel']]],
+    ['dressing','The master dressing and bath?',[['Open to the bedroom','p1 d p5','the dressing is open to the bedroom'],['Behind its own door','c','the dressing keeps its door']]],
+    ['nanny','How is the nanny’s room reached?',[['Its own door from the corridor','c d','it has its own door'],['Through the laundry is fine','p1 p5','it is reached through the laundry']]],
+    ['space','Where should the extra space go?',[['A large utility room','c','7.15 m² of utility, 13.06 m² of kitchen'],['A large kitchen','p1 d p5','15.11 m² of kitchen, 3.58 m² of utility']]]];
+  var KEY='azad-choice', st={v:'entrance',a:{},p:null}; try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o){ st.a=o.a||{}; st.p=o.p||null; } }catch(e){}
+  var h=new URLSearchParams(location.hash.slice(1)); if(h.get('a')){ st.a={}; h.get('a').split(',').forEach(function(x){ var k=x.split('.'); if(Q.some(function(q){ return q[0]===k[0]&&q[2][+k[1]]; }))st.a[k[0]]=+k[1]; }); } if(h.get('pick')&&L.some(function(l){ return l[0]===h.get('pick'); }))st.p=h.get('pick');
+  var $=function(i){ return document.getElementById(i); }, NM={entrance:'from the front door',kitchen:'the kitchen',living:'the living room',master:'the master bedroom',plan:'the plan'}, SP={entrance:'entrance',kitchen:'kitchen',living:'living',master:'master'};
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify({a:st.a,p:st.p})); }catch(e){} }
+  $('four').innerHTML=L.map(function(l){ return '<li class="lay" id="l-'+l[0]+'"><a class="shot" href="3d.html?plan='+l[0]+'"><img alt="" decoding="async" width="1200" height="800"></a><div class="tx"><h3>'+l[1]+'</h3><p>'+l[3]+'</p><div class="fit" hidden></div><div class="acts"><button type="button" class="pick" data-p="'+l[0]+'" aria-pressed="false">Pick this one</button><a class="w">Walk it in 3D</a><a href="plan.html#'+l[2]+'">Full plan</a></div></div></li>'; }).join('');
+  function view(){ L.forEach(function(l){ var li=$('l-'+l[0]), im=li.querySelector('img'), s=li.querySelector('.shot'), href='3d.html?plan='+l[0]+(st.v==='plan'?'':'#'+SP[st.v]); im.src='img/choose/'+l[0]+'-'+st.v+'.'+(st.v==='plan'?'png':'jpg'); im.alt=l[1]+': '+NM[st.v]; s.classList.toggle('plan',st.v==='plan'); s.href=st.v==='plan'?'plan.html#'+l[2]:href; li.querySelector('.w').href=href; });
+    [].forEach.call($('views').children,function(b){ b.setAttribute('aria-pressed',b.dataset.v===st.v); }); $('same').textContent=st.v==='plan'?'All four at the same scale. Oak is a new wall, dashed red is a wall taken out.':'The same spot in all four, from the 3D model.'; }
+  $('views').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ st.v=b.dataset.v; view(); b.scrollIntoView({block:'nearest',inline:'center'}); } });
+  $('qs').innerHTML=Q.map(function(q){ return '<fieldset class="q"><legend>'+q[1]+'</legend>'+q[2].map(function(o,i){ var n=o[1].split(' ').map(function(k){ return L.filter(function(l){ return l[0]===k; })[0][1].split(' · ')[0]; }); return '<label><input type="radio" name="'+q[0]+'" value="'+i+'"><span>'+o[0]+'<small>'+n.join(', ').replace(/, ([^,]*)$/,' and $1')+'</small></span></label>'; }).join('')+'</fieldset>'; }).join('');
+  function score(){ var ks=Object.keys(st.a); return L.map(function(l){ var miss=[], n=0; Q.forEach(function(q){ if(st.a[q[0]]===undefined)return; if(q[2][st.a[q[0]]][1].split(' ').indexOf(l[0])>-1)n++; else miss.push(q[2].filter(function(o){ return o[1].split(' ').indexOf(l[0])>-1; })[0][2]); }); return {l:l,n:n,of:ks.length,miss:miss}; }); }
+  function join(a){ return a.join(', ').replace(/, ([^,]*)$/,' and $1'); }
+  function show(){ var S=score(), of=S[0].of, best=Math.max.apply(null,S.map(function(s){ return s.n; })), top=S.filter(function(s){ return s.n===best; });
+    S.forEach(function(s){ var li=$('l-'+s.l[0]), f=li.querySelector('.fit'), b=li.querySelector('.pick'), on=st.p===s.l[0]; f.hidden=!of; f.classList.toggle('no',!s.n); if(of){ f.textContent=s.n===of?'Matches everything you asked for':'Matches '+s.n+' of your '+of; if(s.miss.length){ var sm=document.createElement('small'); sm.textContent='Different here: '+join(s.miss)+'.'; f.appendChild(sm); } } li.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=on?'Your pick':'Pick this one'; });
+    [].forEach.call($('qs').querySelectorAll('input'),function(i){ i.checked=st.a[i.name]===+i.value; });
+    var A=$('ans'); if(!of)A.textContent='Answer one and I’ll show which layouts fit.'; else { var tie=top.length===L.length, nm=tie?'All four':join(top.map(function(s){ return s.l[1]; })), all=best===of;
+      A.innerHTML=(all?'<b>'+nm+'</b> '+(top.length>1?'match':'matches')+' everything you asked for.':'<b>'+nm+'</b> '+(tie?'meet ':(top.length>1?'come':'comes')+' closest, with ')+best+' of your '+of+'. '+(top.length===1?'Different there: '+join(top[0].miss)+'. ':'')+'No layout does all of it yet. Copy your choice and send it, and I can draw one that does.')+' <button type="button" id="clr">Clear my answers</button>'; $('clr').onclick=function(){ var was=st.a; st.a={}; save(); show(); A.innerHTML='Answers cleared. <button type="button">Undo</button>'; A.querySelector('button').onclick=function(){ st.a=was; save(); show(); }; }; }
+    var T=$('tray'), pk=L.filter(function(l){ return l[0]===st.p; })[0]; T.classList.toggle('up',!!(pk||of)); if(pk||of){ var P=$('trayt'); P.textContent=pk?'Your pick: '+pk[1]:top.length===L.length?'All four fit equally so far':'Closest so far: '+join(top.map(function(s){ return s.l[1].split(' · ')[0]; })); var s2=document.createElement('small'); s2.textContent='Kept in this browser. Copy it into a message to send it.'; P.appendChild(s2);
+      var a=(pk||top[0].l)[0], r=S.filter(function(s){ return s.l[0]!==a; }).sort(function(x,y){ return y.n-x.n; })[0].l[0]; $('cmp').href='compare.html?a='+a+'&b='+r; } }
+  $('qs').addEventListener('change',function(e){ st.a[e.target.name]=+e.target.value; save(); show(); });
+  $('four').addEventListener('click',function(e){ var b=e.target.closest('.pick'); if(!b)return; st.p=st.p===b.dataset.p?null:b.dataset.p; save(); show(); });
+  $('copy').onclick=function(){ var pk=L.filter(function(l){ return l[0]===st.p; })[0], ks=Object.keys(st.a), t='AZAD layout: '+(pk?'I pick '+pk[1]+'.':'no pick yet.')+Q.filter(function(q){ return st.a[q[0]]!==undefined; }).map(function(q){ return '\n- '+q[1]+' '+q[2][st.a[q[0]]][0]+'.'; }).join('')+'\n'+location.origin+location.pathname+'#'+(st.p?'pick='+st.p+(ks.length?'&':''):'')+(ks.length?'a='+ks.map(function(k){ return k+'.'+st.a[k]; }).join(','):''), b=this;
+    function ok(m){ b.textContent=m; setTimeout(function(){ b.textContent='Copy my choice'; },2200); }
+    function old(){ var x=document.createElement('textarea'); x.value=t; x.style.position='fixed'; x.style.opacity=0; document.body.appendChild(x); x.select(); var y=false; try{ y=document.execCommand('copy'); }catch(e){} x.remove(); ok(y?'Copied':'Could not copy'); }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ ok('Copied'); },old); else old(); };
+  view(); show();
+  setTimeout(function(){ ['kitchen','living'].forEach(function(v){ L.forEach(function(l){ new Image().src='img/choose/'+l[0]+'-'+v+'.jpg'; }); }); },1500);
+})();
+</script>
+
+</html>

@@ -35,10 +35,16 @@ h1,h2,h3{font-family:var(--font);margin:0;text-wrap:balance;color:var(--head)}
 .hero{background:var(--olive);color:var(--on-olive);position:relative;overflow:hidden;isolation:isolate;min-height:clamp(560px,78vh,800px);display:grid;grid-template-rows:auto 1fr}
 /* the live house behind the type: a film from the real 3D (21 March from the garden side, morning into night) */
 .film{position:absolute;inset:0 0 0 30%;z-index:-1;background:#D7D5CE;overflow:hidden}
-.film video,.film img{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:62% 50%;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.film video,.film img{max-width:none;position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:62% 50%;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--olive-rgb),1) 0%,rgba(var(--olive-rgb),.7) 14%,rgba(var(--olive-rgb),0) 38%),linear-gradient(0deg,rgba(var(--olive-rgb),.6),rgba(var(--olive-rgb),0) 24%),linear-gradient(180deg,rgba(var(--olive-rgb),.45),rgba(var(--olive-rgb),0) 16%)}
 .filmcap{position:absolute;right:max(16px,calc((100vw - 1200px)/2 + 24px));bottom:18px;display:flex;gap:10px;align-items:center;font:500 11px/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .filmcap button{appearance:none;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 10.5px var(--font);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:999px;cursor:pointer}
+.film img{opacity:0;transition:opacity 1.6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.film img.on{opacity:1}
+.day{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:clamp(32px,5vw,56px)}
+.day video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#D7D5CE}
+.day h3{font:600 clamp(20px,2vw,26px)/1.25 var(--font);margin:0 0 10px}.day p{margin:0;color:var(--ink2);max-width:44ch}
+@media (max-width:760px){.day{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.film img{transition:none}}
 .filmcap button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hero .bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px;font:500 11.5px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--on-olive2)}
 .hero .bar a{color:var(--on-olive);text-decoration:none;margin-left:22px;opacity:.85}
@@ -292,17 +298,17 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
 
 <a class="skip" href="#tabstop">Skip to the sections</a>
 <header class="hero" id="top">
-  <div class="film" aria-hidden="true"><video id="herofilm" muted loop playsinline preload="none" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video></div>
+  <div class="film" id="herofilm" role="img" aria-label="Photoreal view of the living room, with the kitchen island and the corridor arch behind it"><img class="on" src="img/hero-living.jpg" alt="" width="1680" height="1050" fetchpriority="high" data-cap="Living room and kitchen · Rev 5 · Arches"><img alt="" width="1680" height="1050" data-src="img/hero-arrival.jpg" data-cap="Just inside the front door · Rev 3.1 · Open kitchen"><img alt="" width="1680" height="1050" data-src="img/hero-garden-side.jpg" data-cap="Towards the garden · Rev 5 · Arches"><img alt="" width="1680" height="1050" data-src="img/hero-glass.jpg" data-cap="The garden at dusk · a study for a glass room"></div>
   <div class="bar"><div class="wrap"><a class="brand" href="#top" style="margin:0">AZAD · New Cairo</a><nav aria-label="Site"><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav></div></div>
   <div class="copy wrap">
     <div class="eyebrow">Interior architecture · from the concrete shell</div>
     <h1><b>AZAD</b> Apartment</h1>
     <div class="rule" aria-hidden="true"></div>
     <p>A 195 m² ground-floor apartment in AZAD, New Cairo, with a 90 m² garden, redesigned from its concrete shell: warm, minimal, built around an open kitchen and a garden facing south-south-east.</p>
-    <div class="cta"><a class="btn solid" href="plan.html">See the plan</a><a class="btn glass" href="3d.html">Walk through it</a></div>
+    <div class="cta"><a class="btn solid" href="choose.html">Choose the layout</a><a class="btn glass" href="3d.html">Walk through it</a><a class="btn glass" href="plan.html">See the plan</a></div>
     <p class="jump">Also here: <a href="#spaces" data-tab="spaces">Room by room</a> · <a href="#working" data-tab="working">Where we are</a> · <a href="#phases" data-tab="phases">Works timeline</a> · <a href="#materials" data-tab="materials">Palette and references</a></p>
   </div>
-  <div class="filmcap"><span>Film from the 3D model: the garden side on 21 March, from 8 am into the night</span><button type="button" id="filmbtn" aria-pressed="false" aria-label="Pause the film" hidden>Pause</button></div>
+  <div class="filmcap"><span id="filmname">Living room and kitchen · Rev 5 · Arches</span><button type="button" id="filmbtn" aria-pressed="false" aria-label="Pause the pictures" hidden>Pause</button></div>
 </header>
 
 <div class="factsband"><div class="wrap">
@@ -311,7 +317,7 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
     <div><span>Sun</span><b>Garden faces SSE (155°)</b><small>Sun on the glass all winter; shade after about 2 pm in June</small></div>
     <div><span>Rooms</span><b>Master · kids · office · nanny</b><small>3 bathrooms · utility · open kitchen</small></div>
     <div><span>Hosting</span><b>About 27 seats inside</b><small>Living 7 · reception 8 · dining 8 · island 4, plus 10 on the terrace</small></div>
-    <div><span>Where we are</span><b>Step 2 of 7: the layout</b><small>Your pick of four: Andrew's Proposal 1, Rev 3.1 · open kitchen, Rev 4 · open plan or Rev 5 · arches · updated 17 Dec 2026</small></div>
+    <div><span>Where we are</span><b>Step 2 of 7: the layout</b><small><a href="choose.html">Your pick of four</a>: Andrew's Proposal 1, Rev 3.1 · open kitchen, Rev 4 · open plan or Rev 5 · arches, with or without a glass garden room · updated 24 Dec 2026</small></div>
 </div>
 </div></div>
 <div id="tabstop"></div>
@@ -331,8 +337,11 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
         <a class="card" href="3d.html"><div class="thumb"><img src="img/3d-thumb.jpg" alt="3D model" loading="lazy"></div><div class="body"><div class="n">02 · 3D</div><h3>Walk it freely</h3><p>As built and every layout; furnished or empty; porcelain or wood floors; with the real sun on any day. True size on screen, or in a VR headset.</p></div></a>
         <a class="card" href="renders.html"><div class="thumb"><img src="img/renders-thumb.jpg" alt="Render" loading="lazy"></div><div class="body"><div class="n">03 · Renders</div><h3>Photoreal views</h3><p>Path-traced views of the main spaces, by day and by night.</p></div></a>
         <a class="card" href="package.html"><div class="thumb"><img src="img/package-thumb.jpg" alt="Drawings" loading="lazy"></div><div class="body"><div class="n">04 · Package</div><h3>Drawings &amp; specs</h3><p>Your requirements, lighting, power and data, elevations, schedules.</p></div></a>
-        <a class="card" href="compare.html"><div class="thumb"><img src="img/3d-thumb.jpg" alt="" loading="lazy"></div><div class="body"><div class="n">05 · Compare</div><h3>Two layouts side by side</h3><p>Walk any two layouts in step, one on each side, to settle the choice.</p></div></a>
+        <a class="card" href="compare.html"><div class="thumb"><img src="img/choose/c-kitchen.jpg" alt="" loading="lazy"></div><div class="body"><div class="n">05 · Compare</div><h3>Two layouts side by side</h3><p>Walk any two layouts in step, one on each side, to settle the choice.</p></div></a>
+        <a class="card" href="choose.html"><div class="thumb"><img src="img/choose/p5-living.jpg" alt="" loading="lazy"></div><div class="body"><div class="n">06 · Choose</div><h3>Which one is home?</h3><p>The same view in all four layouts, what really differs, and six questions that find the one that fits.</p></div></a>
       </div>
+      <div class="day"><video muted loop playsinline controls preload="none" poster="img/hero.jpg" width="1280" height="720" aria-label="Film from the 3D model: the garden side on 21 March, from 8 am into the night"><source src="img/hero.mp4" type="video/mp4"></video>
+        <div><h3>One day, in ten seconds</h3><p>The garden side on 21 March, from 8 in the morning into the night, with the real sun over the site. Set any day and hour yourself <a href="3d.html">in the 3D</a>.</p></div></div>
     </section>
 
     <section id="spaces" role="tabpanel" aria-labelledby="tab-spaces" tabindex="0" hidden>
@@ -348,7 +357,7 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
         <div class="top"><h3 id="todo-h">Waiting on you</h3><span>3 open</span></div>
         <p>What I need from you to keep going. I'll tick each one off here when it's in.</p>
         <ul>
-          <li><div><b>Choose the layout: Proposal 1, Rev 3.1, Rev 4 or Rev 5 · Arches</b><p>Andrew's Proposal 1; an open kitchen with a fluted-glass screen (Rev 3.1); fully open plan (Rev 4); or Proposal 1 with three round arches (Rev 5). Compare them on the <a href="plan.html">plan</a>, <a href="3d.html">in 3D</a>, or <a href="compare.html">two side by side</a>. Once you choose, I update the design package and the room descriptions to match.</p></div></li>
+          <li><div><b>Choose the layout: Proposal 1, Rev 3.1, Rev 4 or Rev 5 · Arches</b><p>Andrew's Proposal 1; an open kitchen with a fluted-glass screen (Rev 3.1); fully open plan (Rev 4); or Proposal 1 with three round arches (Rev 5). Compare them on the <a href="plan.html">plan</a>, <a href="3d.html">in 3D</a>, or <a href="compare.html">two side by side</a>; the <a href="choose.html">choose page</a> asks six questions and shows which ones fit. Once you choose, I update the design package and the room descriptions to match.</p></div></li>
           <li><div><b>Choose the real furniture</b><p>The final photoreal renders stay on hold until you've picked it, so they show what you'll actually live with.</p></div></li>
           <li><div><b>Ask the compound about the garden</b><p>What they allow for the pergola or motorised shades, and for the <a href="plan.html#garden">boundary</a>: the height, the fins and the wall. The boundary design depends on their answer.</p></div></li>
         </ul>
@@ -447,17 +456,19 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
 })();
 </script>
 <script>
-// the hero film: plays muted, pauses off screen and on request; a still only with reduced motion or Save-Data.
-// With a mouse, the film drifts a few pixels against the pointer.
-(function(){ var v=document.getElementById('herofilm'), btn=document.getElementById('filmbtn'), hero=document.querySelector('.hero'); if(!v||!v.play)return;
+// the hero: photoreal views that fade one into the next; paused off screen and on request, and one still picture with
+// reduced motion or Save-Data. With a mouse, they drift a few pixels against the pointer.
+(function(){ var v=document.getElementById('herofilm'), btn=document.getElementById('filmbtn'), cap=document.getElementById('filmname'), hero=document.querySelector('.hero'); if(!v)return;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, save=navigator.connection&&navigator.connection.saveData;
   if(rm||save)return;
-  var want=true; v.preload='auto'; function play(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
-  btn.hidden=false; play();
-  function lab(){ btn.textContent=want?'Pause':'Play'; btn.setAttribute('aria-pressed',String(!want)); btn.setAttribute('aria-label',want?'Pause the film':'Play the film'); }
-  try{ if(sessionStorage.getItem('azFilm')==='0'){ want=false; v.pause(); } }catch(e){} lab();
-  btn.addEventListener('click',function(){ want=v.paused; if(want)play(); else v.pause(); lab(); try{sessionStorage.setItem('azFilm',want?'1':'0')}catch(e){} });
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting)v.pause(); else if(want)play(); }); }).observe(hero);
+  var pics=[].slice.call(v.querySelectorAll('img')), cur=0, want=true, seen=true, t=null;
+  function load(i){ var m=pics[i]; if(m.dataset.src){ m.src=m.dataset.src; delete m.dataset.src; } return m; }
+  function next(){ var i=(cur+1)%pics.length, m=load(i); (m.decode?m.decode():Promise.resolve()).then(function(){ if(!want||!seen)return; pics[cur].classList.remove('on'); m.classList.add('on'); cur=i; cap.textContent=m.dataset.cap; load((i+1)%pics.length); },function(){}); }
+  function run(){ clearInterval(t); t=want&&seen?setInterval(next,6500):null; }
+  function lab(){ btn.textContent=want?'Pause':'Play'; btn.setAttribute('aria-pressed',String(!want)); btn.setAttribute('aria-label',want?'Pause the pictures':'Play the pictures'); }
+  try{ if(sessionStorage.getItem('azFilm')==='0')want=false; }catch(e){} btn.hidden=false; lab(); run(); addEventListener('load',function(){ if(want)load(1); });
+  btn.addEventListener('click',function(){ want=!want; if(want)next(); lab(); run(); try{sessionStorage.setItem('azFilm',want?'1':'0')}catch(e){} });
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; }); run(); }).observe(hero);
   if(matchMedia('(pointer:fine)').matches&&matchMedia('(min-width:761px)').matches){
     hero.addEventListener('pointermove',function(e){ var r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
       v.style.setProperty('--px',(-x*12).toFixed(1)+'px'); v.style.setProperty('--py',(-y*8).toFixed(1)+'px'); });
@@ -485,8 +496,8 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
 </script>
 <footer><div class="wrap fgrid">
   <div><div class="fname"><b>AZAD</b> Apartment</div><span>195 m² + 90 m² garden, ground floor</span><span>AZAD, New Cairo</span><span>Interior architecture, from the concrete shell</span></div>
-  <nav aria-label="Pages"><b>The site</b><a href="plan.html">Plan</a><a href="3d.html">3D walkthrough</a><a href="compare.html">Compare two plans in 3D</a><a href="renders.html">Renders</a><a href="package.html">Design package</a></nav>
-  <div><b>Where we are</b><span>Step 2 of 7: the layout</span><span>Updated 17 Dec 2026</span><span>Survey measurements locked 11 Dec 2026 (layout still open)</span></div>
+  <nav aria-label="Pages"><b>The site</b><a href="plan.html">Plan</a><a href="3d.html">3D walkthrough</a><a href="compare.html">Compare two plans in 3D</a><a href="choose.html">Choose the layout</a><a href="renders.html">Renders</a><a href="package.html">Design package</a></nav>
+  <div><b>Where we are</b><span>Step 2 of 7: the layout</span><span>Updated 24 Dec 2026</span><span>Survey measurements locked 11 Dec 2026 (layout still open)</span></div>
   <div><b>Notes</b><span>Drawn from the as-built survey: verify on site</span><span>Not for construction</span><span>Made with Apartment studio, an open template</span></div>
 </div></footer>
 

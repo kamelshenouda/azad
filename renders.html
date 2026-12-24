@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<style>.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.sitenav a{color:var(--ink2);text-decoration:none}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent);text-decoration:underline}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:16px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:13px;gap:0 12px;align-items:center}.sitenav a{display:inline-flex;align-items:center;min-height:44px}.sitenav > span{gap:0;flex:1 1 100%;justify-content:space-between}.sitenav > span a{padding:0 8px;min-width:44px;justify-content:center}.sitenav > span a:first-child{padding-left:0}.sitenav > span a:last-child{padding-right:0}}</style><meta charset="utf-8">
+<style>.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.sitenav a{color:var(--ink2);text-decoration:none}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent);text-decoration:underline}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:16px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:13px;gap:0 12px;align-items:center}.sitenav a{display:inline-flex;align-items:center;min-height:44px}.sitenav > span{gap:0;flex:1 1 100%;min-width:0;justify-content:space-between}.sitenav > span a{padding:0 5px;min-width:44px;justify-content:center;letter-spacing:.02em;text-transform:none}.sitenav > span a:first-child{padding-left:0}.sitenav > span a:last-child{padding-right:0}}</style><meta charset="utf-8">
 <title>Renders: AZAD Apartment in two layouts</title>
 <meta name="description" content="Photoreal renders of the AZAD apartment in two candidate layouts, Proposal 1 and Rev 3.1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,23 +89,120 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cmp:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:820px){.next{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){figure .fs{transition:none}}
+/* phones: a pair is one row to swipe, so the page is half as long */
+@media (max-width:760px){.pair{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.pair figure{flex:0 0 84%;min-width:0;scroll-snap-align:center}}
 </style>
 
 <div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD Apartment: home">← <span class="hn">AZAD Apartment</span></a><span><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="renders.html" aria-current="page">Renders</a><a href="package.html">Package</a></span></nav>
+  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD Apartment: home">← <span class="hn">AZAD Apartment</span></a><span><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="choose.html">Choose</a><a href="renders.html" aria-current="page">Renders</a><a href="package.html">Package</a></span></nav>
   <header>
-    <div class="eyebrow">Renders · two layouts: Proposal 1 and Rev 3.1 · and a glass garden room</div>
+    <div class="eyebrow">Renders · three layouts: Rev 5, Proposal 1 and Rev 3.1 · and a glass garden room</div>
     <h1>AZAD Apartment, rendered</h1>
     <p>Photoreal images made from the same centimetre-accurate model as <a href="plan.html">the plan</a> and the <a href="3d.html">3D walkthrough</a>. The light is simulated: Cairo sun and sky, reflections on the polished floor, warm LED coves. Walls, doors and furniture are at their true sizes. Click or tap any image to see it full screen.</p>
-    <p>The layout isn't final yet. These views show two of the candidates: <b>Proposal 1</b>, the architect's plan with the kitchen behind an oak utility wall, and <b>Rev 3.1</b>, an open kitchen behind a fluted-glass screen. <a href="compare.html">Compare the layouts side by side →</a></p>
-    <ul class="jump" aria-label="On this page"><li><a href="#proposal-1">Proposal 1<b>6</b></a></li><li><a href="#rev-3-1">Rev 3.1<b>6</b></a></li><li><a href="#noon-evening">Noon to evening</a></li><li><a href="#glass-room">Glass room<b>9</b></a></li><li><a href="#notes">What's real</a></li></ul>
+    <p>The layout isn't final yet. These views show three of the four candidates: <b>Rev 5</b>, with its round arches, <b>Proposal 1</b>, the architect's plan with the kitchen behind an oak utility wall, and <b>Rev 3.1</b>, an open kitchen behind a fluted-glass screen. <a href="choose.html">See what each one does differently →</a></p>
+    <ul class="jump" aria-label="On this page"><li><a href="#rev-5">Rev 5<b>17</b></a></li><li><a href="#proposal-1">Proposal 1<b>6</b></a></li><li><a href="#rev-3-1">Rev 3.1<b>6</b></a></li><li><a href="#noon-evening">Noon to evening</a></li><li><a href="#glass-room">Glass room<b>9</b></a></li><li><a href="#notes">What's real</a></li></ul>
   </header>
+
+  <div class="sechead"><h2 class="sec" id="rev-5">Rev 5 · Arches, room by room</h2>
+  <p class="sec">Proposal 1's plan with three round arches, limewash walls, travertine and light oak, furnished in every room. These are the newest renders.</p></div>
+
+  <figure data-plan="Rev 5">
+    <img src="renders/rev5/r5-living.jpg" alt="Rev 5, living room: From the garden doors: the 75-inch TV on a low oak console, cream sofa, bouclé armchair, round oak table, and the corridor arch on the far wall" width="1680" height="1050" fetchpriority="high">
+    <figcaption><b>Living room</b><span>From the garden doors: the 75-inch TV on a low oak console, cream sofa, bouclé armchair, round oak table, and the corridor arch on the far wall.</span><small>Living · Day · wide view</small></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-arrival.jpg" alt="Rev 5, foyer: Just inside the front door. The new foyer arch opens onto the kitchen bar, the dining table and the garden" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Foyer</b><span>Just inside the front door. The new foyer arch opens onto the kitchen bar, the dining table and the garden.</span><small>Arriving · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-foyer.jpg" alt="Rev 5, foyer arch: Looking back from the kitchen end: the arch frames the oak front door. The bench and hooks sit behind it" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Foyer arch</b><span>Looking back from the kitchen end: the arch frames the oak front door. The bench and hooks sit behind it.</span><small>Arriving · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-living2.jpg" alt="Rev 5, living room: From the corridor arch towards the garden, with the olive tree and the clay vases" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Living room</b><span>From the corridor arch towards the garden, with the olive tree and the clay vases.</span><small>Living · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-evening.jpg" alt="Rev 5, living room at dusk: The living room in the evening, the pendants and lamps on" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Living room at dusk</b><span>The living room in the evening, the pendants and lamps on.</span><small>Outside · Dusk · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <figure data-plan="Rev 5">
+    <img src="renders/rev5/r5-kitchen.jpg" alt="Rev 5, kitchen: The island under three cement bells. The foyer arch is on the left, the corridor arch on the right" width="1680" height="1050" loading="lazy">
+    <figcaption><b>Kitchen</b><span>The island under three cement bells. The foyer arch is on the left, the corridor arch on the right.</span><small>Kitchen and dining · Day · wide view</small></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-dining.jpg" alt="Rev 5, dining: Dining for eight under a textured cement pendant" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Dining</b><span>Dining for eight under a textured cement pendant.</span><small>Kitchen and dining · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-reception.jpg" alt="Rev 5, reception: The second sitting room by the garden doors: sofa, two armchairs facing each other, floor lamp, art on the end wall" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Reception</b><span>The second sitting room by the garden doors: sofa, two armchairs facing each other, floor lamp, art on the end wall.</span><small>Living · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-hall.jpg" alt="Rev 5, hall and corridor: From the hall, two arches in a row lead down the bedroom corridor to the living room" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Hall and corridor</b><span>From the hall, two arches in a row lead down the bedroom corridor to the living room.</span><small>Arriving · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-master.jpg" alt="Rev 5, master bedroom: Oak floor, upholstered bed and bedside lamps" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Master bedroom</b><span>Oak floor, upholstered bed and bedside lamps.</span><small>Bedrooms · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-dressing.jpg" alt="Rev 5, open dressing: Floor-to-ceiling oak wardrobes along the dressing wall" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Open dressing</b><span>Floor-to-ceiling oak wardrobes along the dressing wall.</span><small>Bedrooms · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-masterbath.jpg" alt="Rev 5, master bath: Travertine cylinder basin on a plinth of vertical travertine sticks, a black wall tap and an oak pill mirror" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Master bath</b><span>Travertine cylinder basin on a plinth of vertical travertine sticks, a black wall tap and an oak pill mirror.</span><small>Bathrooms · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-bed1.jpg" alt="Rev 5, bedroom 1: Double bed facing the garden window, oak wardrobe opposite" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Bedroom 1</b><span>Double bed facing the garden window, oak wardrobe opposite.</span><small>Bedrooms · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-bed2.jpg" alt="Rev 5, bedroom 2: The same set-up, mirrored, with the wardrobe by the window" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Bedroom 2</b><span>The same set-up, mirrored, with the wardrobe by the window.</span><small>Bedrooms · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-bath.jpg" alt="Rev 5, bathroom: The same basin and mirror, between two round plaster wall lights" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Bathroom</b><span>The same basin and mirror, between two round plaster wall lights.</span><small>Bathrooms · Day · wide view</small></figcaption>
+    </figure>
+    <figure data-plan="Rev 5">
+      <img src="renders/rev5/r5-guestbath.jpg" alt="Rev 5, guest bath: Basin, mirror and wall lights on the kitchen wall" width="1680" height="1050" loading="lazy">
+      <figcaption><b>Guest bath</b><span>Basin, mirror and wall lights on the kitchen wall.</span><small>Bathrooms · Day · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <figure data-plan="Rev 5">
+    <img src="renders/rev5/r5-garden.jpg" alt="Rev 5, garden: From the far end of the garden, back along the terrace to the living room and the reception" width="1680" height="1050" loading="lazy">
+    <figcaption><b>Garden</b><span>From the far end of the garden, back along the terrace to the living room and the reception.</span><small>Outside · Day · wide view</small></figcaption>
+  </figure>
 
   <div class="sechead"><h2 class="sec" id="proposal-1">Proposal 1 · the kitchen and dining</h2>
   <p class="sec">The architect's Proposal 1 with the kitchen fitted out: the oak wall with the hidden utility door, the white run under the window, the grey stone island with the solid-oak L bar, and black cylinder lights. The family living room isn't furnished in Proposal 1 yet, so it stays empty here.</p></div>
 
   <figure data-plan="Proposal 1">
-    <img src="renders/p1-kitchen.jpg" alt="Proposal 1 kitchen from the living room: the oak L bar round the grey stone island, four black stools, the white run and the tall oak wall" width="1920" height="1200" fetchpriority="high">
+    <img src="renders/p1-kitchen.jpg" alt="Proposal 1 kitchen from the living room: the oak L bar round the grey stone island, four black stools, the white run and the tall oak wall" width="1920" height="1200" loading="lazy">
     <figcaption><b>From the living room</b><span>The solid-oak bar wraps the island in an L, tucked under the grey stone. The white run on the window wall has the hob, and the tall oak wall holds the black fridge, the hidden utility door and the ovens.</span><small>Kitchen, looking toward the oak wall · Afternoon · wide view</small></figcaption>
   </figure>
 
@@ -232,7 +329,7 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   <div class="box" id="notes">
     <h2>What's real in these renders</h2>
     <ul>
-      <li><b>Two rounds:</b> the Proposal 1 views and <i>Walking in</i> are the latest, with the full materials and styling. Views marked "first round" came earlier and use simpler materials.</li>
+      <li><b>Three rounds:</b> the Rev 5 views are the latest. The Proposal 1 views and <i>Walking in</i> came just before, with the full materials and styling. Views marked "first round" came earlier and use simpler materials.</li>
       <li><b>Real:</b> the architecture and every dimension, Cairo's sun and sky, and the light bouncing between the surfaces. These passes assumed the garden faces due south; the next round uses the measured 155° (south-south-east), so the sun in these views is close but not exact. The lens, software and settings: Blender Cycles, denoised, wide lenses from standing height.</li>
       <li><b>Placeholders:</b> the furniture, art and décor. Every view will be rendered again with the real furniture once the layout is final, and a 360° tour will be added.</li>
       <li><b>Placeholder planting:</b> the green walls are stand-in hedges until the planting is designed.</li>
@@ -250,7 +347,7 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <div class="cap"><div id="lbcap" aria-live="polite"></div><div class="nav"><button type="button" id="lbprev" aria-label="Previous render">←</button><button type="button" id="lbnext" aria-label="Next render">→</button><button type="button" id="lbclose" aria-label="Close">Close</button></div></div>
   </dialog>
 
-  <footer>AZAD Apartment · renders of two candidate layouts, Proposal 1 and Rev 3.1 · Blender Cycles</footer>
+  <footer>AZAD Apartment · renders of three candidate layouts, Rev 5, Proposal 1 and Rev 3.1 · Blender Cycles</footer>
 </div>
 <script>
 (function(){

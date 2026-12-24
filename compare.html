@@ -69,7 +69,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 </style>
 <header>
   <div class="top">
-    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="plan.html">Plan</a><a href="3d.html">3D<span class="lw"> walkthrough</span></a><a href="compare.html" aria-current="page">Compare</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
+    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="plan.html">Plan</a><a href="3d.html">3D<span class="lw">&nbsp;walkthrough</span></a><a href="compare.html" aria-current="page">Compare</a><a href="choose.html">Choose</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
     <span class="sp"></span>
     <h1>Compare two layouts</h1>
   </div>
@@ -99,6 +99,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
     ['p5','Rev 5 · Arches','Proposal 1’s walls with three round arches and a plaster foyer arch','Rev 5'],
     ['d','Rev 4 · Open plan','Kitchen, dining and living as one room','Rev 4'],
     ['c','Rev 3.1 · Open kitchen','An open kitchen with an island beside the living room','Rev 3.1'],
+    ['g1','Glass room · reception','Proposal 1 with a glass garden room off the reception, 18.6 m²: a study','Glass room 1'],
+    ['g2','Glass room · reception + living','Proposal 1 with one glass room across the reception and the living room, 30.2 m²: a study','Glass room 2'],
     ['existing','As built','The apartment today: an empty shell, walls, doors and windows only','As built']];
   var Q=new URLSearchParams(location.search), A=Q.get('a')||'p1', B=Q.get('b')||'p5', V=Q.get('v');
   function known(k){ return PLANS.some(function(p){ return p[0]===k; }); }
@@ -120,7 +122,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
     if(!loading){ var a=document.createElement('div'); a.className='acts';
       a.innerHTML='<a target="_top"></a><a target="_top"></a>'; var l=a.querySelectorAll('a');
       l[0].href='3d.html?plan='+encodeURIComponent(k); l[0].textContent='Open in 3D';
-      l[1].href='plan.html#'+({existing:'as-built',p1:'proposal-1',c:'rev-3-1',d:'rev-4',p5:'rev-5-arches'}[k]||''); l[1].textContent='See it on the plan'; c.appendChild(a); } }
+      l[1].href='plan.html#'+({existing:'as-built',p1:'proposal-1',c:'rev-3-1',d:'rev-4',p5:'rev-5-arches',g1:'glass-room-reception',g2:'glass-room-living'}[k]||''); l[1].textContent='See it on the plan'; c.appendChild(a); } }
   function quiet(w){ try{ var st=w.document.createElement('style');   // the comparison needs only the view: no editor, no 1:1, no change markers
       st.textContent='#z2d,#z11,.chg,#zundo{display:none!important}.app .stage{position:absolute!important;inset:0!important}'; w.dispatchEvent(new Event('resize')); w.document.head.appendChild(st); }catch(e){} }
   function hook(f){ f.addEventListener('load',function(){
