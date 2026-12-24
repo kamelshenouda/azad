@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<style>.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.sitenav a{color:var(--ink2);text-decoration:none}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent);text-decoration:underline}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:16px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:13px;gap:0 12px;align-items:center}.sitenav a{display:inline-flex;align-items:center;min-height:44px}.sitenav > span{gap:0;flex:1 1 100%;min-width:0;justify-content:space-between}.sitenav > span a{padding:0 5px;min-width:44px;justify-content:center;letter-spacing:.02em;text-transform:none}.sitenav > span a:first-child{padding-left:0}.sitenav > span a:last-child{padding-right:0}}</style><meta charset="utf-8">
+<style>.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.sitenav a{color:var(--ink2);text-decoration:none}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent);text-decoration:underline}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:16px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:13px;gap:0 12px;align-items:center}.sitenav a{display:inline-flex;align-items:center;min-height:44px}.sitenav > span{gap:0;flex:1 1 100%;min-width:0;justify-content:space-between}.sitenav > span a{padding:0 5px;min-width:44px;justify-content:center;letter-spacing:.02em;text-transform:none}.sitenav > span a:first-child{padding-left:0}.sitenav > span a:last-child{padding-right:0}}@media (max-width:760px){.panel > .sitenav > span a{min-width:0!important;padding:0 6px!important}}@media (min-width:761px){.panel > .sitenav > span{flex-wrap:wrap!important;gap:4px 14px!important}}</style><meta charset="utf-8">
 <title>AZAD Apartment Design Package</title>
+<meta property="og:title" content="AZAD Apartment Design Package"><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Requirements tracker, lighting, power, data and security plans, joinery elevations and schedules for the AZAD apartment.">
 <meta name="description" content="Requirements tracker, lighting, power, data and security plans, joinery elevations and schedules for the AZAD apartment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,6 +180,8 @@ footer{border-top:2px solid var(--ink);padding-top:16px;font:13px var(--mono);co
   .tw td:empty{display:none}
 }
 @media (max-width:640px){body{padding-inline:16px}.jump{flex-wrap:nowrap;overflow-x:auto}.jump a{white-space:nowrap}}
+section.shut > :not(header),section.shut > header > .lede2{display:none!important}
+.fold{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px}.fold::after{content:'+';font-weight:400;font-size:1.2em;color:var(--muted)}.fold[aria-expanded=true]::after{content:'–'}.fold:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media print{
   body{background:#fff;padding:0;font-size:12px}
   .jump,.sitenav{display:none!important}
@@ -487,6 +490,11 @@ section[id],.viewer{scroll-margin-top:72px}
   .pltab td{padding:0;border:0}.pltab td:nth-child(n+4){grid-column:1/-1}
   .fshint{position:static!important;margin:8px 12px;justify-self:end;display:inline-block}
 }
+.notes{margin:44px 0}.fold{margin:20px 0}
+:is(.notes,.fold)>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;position:relative;padding:18px 52px 18px 22px;border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:18px}
+:is(.notes,.fold)>summary::-webkit-details-marker{display:none} :is(.notes,.fold)>summary::after{content:"+";position:absolute;right:22px;top:14px;font-size:24px;line-height:1.2} :is(.notes,.fold)[open]>summary::after{content:"\2013"}
+:is(.notes,.fold)>summary span{font-weight:400;font-size:15px;color:var(--muted)} :is(.notes,.fold)[open]>summary{margin-bottom:20px}
+@media (max-width:700px){header .tblock{display:none}}
 
 
 /* Montserrat, as in the AZAD brochure: lighter, wider headings; tabular figures for dimensions */
@@ -534,13 +542,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </style>
 
 <div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD Apartment: home">← <span class="hn">AZAD Apartment</span></a><span><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="choose.html">Choose</a><a href="renders.html">Renders</a><a href="package.html" aria-current="page">Package</a></span></nav>
+  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD Apartment: home">← <span class="hn">AZAD Apartment</span></a><span><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="renders.html">Renders</a><a href="package.html" aria-current="page">Package</a></span></nav>
   <header class="top">
     <div class="intro">
-      <div class="eyebrow">Design package · drawn on Rev 3.1 · updated 23 Dec 2026</div>
+      <div class="eyebrow">Draft design package · drawn on The Closing Kitchen · updated 24 Dec 2026</div>
       <h1>Design package</h1>
-      <p class="lede">What a contractor and joiner need to build it, and a check that every requirement in the brief has a place in the design. Everything here is drawn from the same centimetre model as the plan, the 3D walkthrough and the renders.</p>
-      <p class="notice">The layout isn't chosen yet. This package is drawn on <b>Rev 3.1</b>, one of five layouts on the <a href="plan.html">Plan page</a> (As built, Proposal 1, Rev 3.1, Rev 4, Rev 5 · Arches), beside two glass garden room studies on Proposal 1. It will be redrawn on the chosen one. <a href="compare.html">Compare the layouts →</a></p>
+      <p class="lede">A draft of what a contractor and joiner will need, and a check that every requirement in the brief has a place in the design. Everything here is drawn from the same centimetre model as the plan, the 3D walkthrough and the renders.</p>
+      <p class="notice">The layout isn't chosen yet. This package is drawn on <b>The Closing Kitchen</b>, one of five layouts on the <a href="plan.html">Plan page</a> (As built, The Foyer, The Closing Kitchen, The Big Island, The Arches), beside two glass garden room studies on The Foyer. It will be redrawn on the chosen one. <a href="compare.html">Compare the layouts →</a></p>
       <button class="printbtn" type="button" onclick="window.print()">Print or save as PDF</button>
     </div>
     <div class="tblock" aria-label="Package information">
@@ -548,7 +556,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div>Apartment</div><div>195 m² + 90 m² garden</div>
       <div>Contents</div><div>Requirements · lighting · power &amp; data · 6 elevations · finishes · furniture</div>
       <div>Status</div><div>For discussion · not for construction</div>
-      <div>Updated</div><div>23 Dec 2026</div>
+      <div>Updated</div><div>24 Dec 2026</div>
     </div>
   </header>
 
@@ -704,9 +712,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <a href="compare.html"><b>Compare layouts →</b><span>Two plans side by side.</span></a>
     </nav>
   </section>
-  <footer><span>AZAD Apartment · design package · drawn on Rev 3.1 · updated 23 Dec 2026</span><span>Drawn from the as-built survey MA-AR-101-01 · verify all dimensions on site</span></footer>
+  <footer><span>AZAD Apartment · design package · drawn on The Closing Kitchen · updated 24 Dec 2026</span><span>Drawn from the as-built survey MA-AR-101-01 · verify all dimensions on site</span></footer>
 </div>
 <script>
+// on a phone the drawings and lists start closed: a page of headings, each opening on a tap (all open for printing)
+(function(){ var m=matchMedia('(max-width:760px)'); if(!m.matches)return; var S=[].slice.call(document.querySelectorAll('.wrap > section[id]')).filter(function(s){ return s.id!=='next'&&s.querySelector('header h2'); });
+  function set(s,on){ s.classList.toggle('shut',!on); s.querySelector('.fold').setAttribute('aria-expanded',String(on)); }
+  S.forEach(function(s){ var h=s.querySelector('header h2'), b=document.createElement('button'); b.type='button'; b.className='fold'; b.textContent=h.textContent; h.textContent=''; h.appendChild(b); b.onclick=function(){ set(s,s.classList.contains('shut')); }; set(s,false); });
+  function hash(scroll){ var e=location.hash&&document.getElementById(location.hash.slice(1)), s=e&&e.closest('section.shut'); if(s){ set(s,true); e.scrollIntoView(); } }
+  addEventListener('hashchange',hash); hash(); document.addEventListener('click',function(ev){ var a=ev.target.closest('a[href^="#"]'); if(a&&a.getAttribute('href')===location.hash)hash(); });
+  addEventListener('beforeprint',function(){ S.forEach(function(s){ set(s,true); }); }); })();
 (function(){ var links=[].slice.call(document.querySelectorAll('.jump > a')); if(!('IntersectionObserver' in window))return;
   var by={}; links.forEach(function(a){ by[a.getAttribute('href').slice(1)]=a; });
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&by[e.target.id]){ links.forEach(function(a){ a.removeAttribute('aria-current'); }); by[e.target.id].setAttribute('aria-current','true'); } }); },{rootMargin:'-30% 0px -60% 0px'});

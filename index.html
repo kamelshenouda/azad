@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <title>AZAD Apartment</title>
 <meta name="description" content="A 195 m² ground-floor apartment with a 90 m² garden in AZAD, New Cairo: four layouts to choose from, a 3D walkthrough, photoreal renders and the design package.">
-<meta property="og:title" content="AZAD Apartment"><meta property="og:description" content="A 195 m² ground-floor apartment with a 90 m² garden in New Cairo, redesigned from its concrete shell."><meta property="og:image" content="img/hero.jpg"><meta property="og:type" content="website">
+<meta property="og:title" content="AZAD Apartment"><meta property="og:description" content="A 195 m² ground-floor apartment with a 90 m² garden in New Cairo, redesigned from its concrete shell."><meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..500&display=swap">
@@ -79,7 +79,7 @@ section{display:grid;gap:30px}
 .sh h2{font:300 clamp(32px,4.2vw,52px)/1.05 var(--font);letter-spacing:-.01em}
 .sh p{margin:0;max-width:52ch;color:var(--ink2)}
 /* explore cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{display:grid;grid-template-rows:auto 1fr;background:var(--sheet);color:inherit;text-decoration:none;border-top:3px solid var(--gold);box-shadow:0 1px 0 var(--line);transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(35,37,42,.12)}
 .card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -267,7 +267,7 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
 .hero .eyebrow{color:#E9D3AE}
 .hero .bar .brand{color:var(--on-olive);opacity:1;letter-spacing:.2em}
 .hero p{color:rgba(255,255,255,.92);font-weight:400;max-width:46ch}
-.film::after{background:linear-gradient(90deg,rgba(var(--olive-rgb),1) 0%,rgba(var(--olive-rgb),.85) 22%,rgba(var(--olive-rgb),0) 46%),linear-gradient(0deg,rgba(var(--olive-rgb),.6),rgba(var(--olive-rgb),0) 24%),linear-gradient(180deg,rgba(var(--olive-rgb),.45),rgba(var(--olive-rgb),0) 16%)}
+@media (min-width:761px){.film::after{background:linear-gradient(90deg,rgba(var(--olive-rgb),.92) 0%,rgba(var(--olive-rgb),.66) 26%,rgba(var(--olive-rgb),0) 52%),linear-gradient(0deg,rgba(var(--olive-rgb),.5),rgba(var(--olive-rgb),0) 24%),linear-gradient(180deg,rgba(var(--olive-rgb),.45),rgba(var(--olive-rgb),0) 16%)}}
 .hero p.jump{font-size:13.5px;color:var(--on-olive2);margin-top:4px}
 .hero p.jump a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);display:inline-block;padding-block:6px}
 .hero p.jump a:hover{border-bottom-color:#fff}
@@ -292,23 +292,22 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
 .totop{margin:0;text-align:center;font-size:14px}
 .totop a{display:inline-block;padding:12px}
 @media (max-width:760px){.go a{display:inline-flex;align-items:center;min-height:44px}footer .fgrid a{min-height:44px;display:flex;align-items:center}}
-@media (max-width:640px){.hero .bar nav{display:flex!important;flex-wrap:wrap}.hero .bar .wrap{flex-wrap:wrap;gap:0 12px}.hero .bar .brand{flex:1 1 100%}
-  .hero .bar nav a{margin-left:0;margin-right:16px;display:inline-flex;min-height:44px;align-items:center}.lvchips{top:48px}}
+@media (max-width:640px){.hero .bar nav{display:flex!important;justify-content:space-between;width:100%;font-size:13px;letter-spacing:.02em;text-transform:none}.hero .bar .wrap{flex-wrap:wrap;gap:0 12px}.hero .bar .brand{flex:1 1 100%}
+  .hero .bar nav a{margin:0;display:inline-flex;min-height:44px;align-items:center}.lvchips{top:48px}}
 </style>
 
 <a class="skip" href="#tabstop">Skip to the sections</a>
 <header class="hero" id="top">
-  <div class="film" id="herofilm" role="img" aria-label="Photoreal view of the living room, with the kitchen island and the corridor arch behind it"><img class="on" src="img/hero-living.jpg" alt="" width="1680" height="1050" fetchpriority="high" data-cap="Living room and kitchen · Rev 5 · Arches"><img alt="" width="1680" height="1050" data-src="img/hero-arrival.jpg" data-cap="Just inside the front door · Rev 3.1 · Open kitchen"><img alt="" width="1680" height="1050" data-src="img/hero-garden-side.jpg" data-cap="Towards the garden · Rev 5 · Arches"><img alt="" width="1680" height="1050" data-src="img/hero-glass.jpg" data-cap="The garden at dusk · a study for a glass room"></div>
-  <div class="bar"><div class="wrap"><a class="brand" href="#top" style="margin:0">AZAD · New Cairo</a><nav aria-label="Site"><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav></div></div>
+  <div class="film" id="herofilm" role="img" aria-label="Photoreal view of the living room, with the kitchen island and the corridor arch behind it"><img class="on" src="img/hero-living.jpg" alt="" width="1680" height="1050" fetchpriority="high" data-cap="The living room, in The Arches"><img alt="" width="1680" height="1050" data-src="img/hero-arrival.jpg" data-cap="Just inside the front door, in The Arches"><img alt="" width="1680" height="1050" data-src="img/hero-garden-side.jpg" data-cap="The terrace at dusk"><img alt="" width="1680" height="1050" data-src="img/hero-glass.jpg" data-cap="The garden at dusk · a study for a glass room"></div>
+  <div class="bar"><div class="wrap"><a class="brand" href="#top" style="margin:0">AZAD · New Cairo</a><nav aria-label="Site"><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav></div></div>
   <div class="copy wrap">
     <div class="eyebrow">Interior architecture · from the concrete shell</div>
     <h1><b>AZAD</b> Apartment</h1>
     <div class="rule" aria-hidden="true"></div>
     <p>A 195 m² ground-floor apartment in AZAD, New Cairo, with a 90 m² garden, redesigned from its concrete shell: warm, minimal, built around an open kitchen and a garden facing south-south-east.</p>
     <div class="cta"><a class="btn solid" href="choose.html">Choose the layout</a><a class="btn glass" href="3d.html">Walk through it</a><a class="btn glass" href="plan.html">See the plan</a></div>
-    <p class="jump">Also here: <a href="#spaces" data-tab="spaces">Room by room</a> · <a href="#working" data-tab="working">Where we are</a> · <a href="#phases" data-tab="phases">Works timeline</a> · <a href="#materials" data-tab="materials">Palette and references</a></p>
   </div>
-  <div class="filmcap"><span id="filmname">Living room and kitchen · Rev 5 · Arches</span><button type="button" id="filmbtn" aria-pressed="false" aria-label="Pause the pictures" hidden>Pause</button></div>
+  <div class="filmcap"><span id="filmname">The living room, in The Arches</span><button type="button" id="filmbtn" aria-pressed="false" aria-label="Pause the pictures" hidden>Pause</button></div>
 </header>
 
 <div class="factsband"><div class="wrap">
@@ -317,7 +316,7 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
     <div><span>Sun</span><b>Garden faces SSE (155°)</b><small>Sun on the glass all winter; shade after about 2 pm in June</small></div>
     <div><span>Rooms</span><b>Master · kids · office · nanny</b><small>3 bathrooms · utility · open kitchen</small></div>
     <div><span>Hosting</span><b>About 27 seats inside</b><small>Living 7 · reception 8 · dining 8 · island 4, plus 10 on the terrace</small></div>
-    <div><span>Where we are</span><b>Step 2 of 7: the layout</b><small><a href="choose.html">Your pick of four</a>: Andrew's Proposal 1, Rev 3.1 · open kitchen, Rev 4 · open plan or Rev 5 · arches, with or without a glass garden room · updated 24 Dec 2026</small></div>
+    <div><span>Where we are</span><b>Step 2 of 7: the layout</b><small><a href="choose.html">Your pick of four</a>: The Foyer, The Closing Kitchen, The Big Island or The Arches, with or without a glass garden room · updated 24 Dec 2026</small></div>
 </div>
 </div></div>
 <div id="tabstop"></div>
@@ -333,22 +332,22 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
     <section id="project" role="tabpanel" aria-labelledby="tab-project" tabindex="0">
       <div class="sh"><div class="eyebrow">The project</div><h2 id="explore">Explore</h2><p>Every view is drawn from the same centimetre model: read it, walk it, see it, and build it.</p></div>
       <div class="cards">
-        <a class="card" href="plan.html"><div class="thumb"><img src="img/plan-thumb.jpg" alt="Floor plan" loading="lazy"></div><div class="body"><div class="n">01 · Plan</div><h3>Layout &amp; garden</h3><p>As built and the four layouts to choose from (Proposal 1, Rev 3.1 · open kitchen, Rev 4 · open plan, Rev 5 · arches), to scale, with every survey dimension.</p></div></a>
+        <a class="card" href="plan.html"><div class="thumb"><img src="img/plan-thumb.jpg" alt="Floor plan" loading="lazy"></div><div class="body"><div class="n">01 · Plan</div><h3>Layout &amp; garden</h3><p>The apartment today and the four layouts to choose from, to scale, with every survey dimension.</p></div></a>
         <a class="card" href="3d.html"><div class="thumb"><img src="img/3d-thumb.jpg" alt="3D model" loading="lazy"></div><div class="body"><div class="n">02 · 3D</div><h3>Walk it freely</h3><p>As built and every layout; furnished or empty; porcelain or wood floors; with the real sun on any day. True size on screen, or in a VR headset.</p></div></a>
         <a class="card" href="renders.html"><div class="thumb"><img src="img/renders-thumb.jpg" alt="Render" loading="lazy"></div><div class="body"><div class="n">03 · Renders</div><h3>Photoreal views</h3><p>Path-traced views of the main spaces, by day and by night.</p></div></a>
         <a class="card" href="package.html"><div class="thumb"><img src="img/package-thumb.jpg" alt="Drawings" loading="lazy"></div><div class="body"><div class="n">04 · Package</div><h3>Drawings &amp; specs</h3><p>Your requirements, lighting, power and data, elevations, schedules.</p></div></a>
         <a class="card" href="compare.html"><div class="thumb"><img src="img/choose/c-kitchen.jpg" alt="" loading="lazy"></div><div class="body"><div class="n">05 · Compare</div><h3>Two layouts side by side</h3><p>Walk any two layouts in step, one on each side, to settle the choice.</p></div></a>
         <a class="card" href="choose.html"><div class="thumb"><img src="img/choose/p5-living.jpg" alt="" loading="lazy"></div><div class="body"><div class="n">06 · Choose</div><h3>Which one is home?</h3><p>The same view in all four layouts, what really differs, and six questions that find the one that fits.</p></div></a>
       </div>
-      <div class="day"><video muted loop playsinline controls preload="none" poster="img/hero.jpg" width="1280" height="720" aria-label="Film from the 3D model: the garden side on 21 March, from 8 am into the night"><source src="img/hero.mp4" type="video/mp4"></video>
+      <div class="day"><video id="dayfilm" muted loop playsinline controls preload="none" poster="img/hero.jpg" width="1280" height="720" aria-label="Film from the 3D model: the garden side on 21 March, from 8 am into the night"><source src="img/hero.mp4" type="video/mp4"></video>
         <div><h3>One day, in ten seconds</h3><p>The garden side on 21 March, from 8 in the morning into the night, with the real sun over the site. Set any day and hour yourself <a href="3d.html">in the 3D</a>.</p></div></div>
     </section>
 
     <section id="spaces" role="tabpanel" aria-labelledby="tab-spaces" tabindex="0" hidden>
-      <div class="sh"><div class="eyebrow">The spaces</div><h2 id="rooms">Room by room</h2><p>What each space does, and why it's drawn the way it is. The rooms below describe <b>Rev 3.1 · open kitchen with a glass screen</b>, one of the four layouts still being chosen. The photoreal views are on the Renders page.</p></div>
+      <div class="sh"><div class="eyebrow">The spaces</div><h2 id="rooms">Room by room</h2><p>What each space does, and why it's drawn the way it is. The rooms below describe <b>The Closing Kitchen with a glass screen</b>, one of the four layouts still being chosen. The photoreal views are on the Renders page.</p></div>
       <div class="alongside" id="alongside"><div class="rooms"><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-arrival.jpg" alt="Plan of arrival and dining" loading="lazy"></a></figure><div class="txt"><div class="dims">Dining end of the reception + dining room, 3.79 × 8.70 m</div><h3>Arrival and dining</h3><p>You step straight into the dining area. The lobby on your left hides behind a flush door and takes the coats, shoes, keys and the electricity board, so nothing clutters the way in.</p><ul><li>Dining for 8 across the room, so the path to the garden stays clear</li><li>Your desk in the far-right corner, shelves above</li><li>The white Yamaha on the west wall, art above it</li><li>Warm LED coves at the ceiling edges</li></ul><div class="go"><a href="3d.html#entrance" aria-label="3D: Arrival and dining">3D →</a><a href="package.html#e3" aria-label="Lobby elevation: Arrival and dining">Lobby elevation →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-kitchen.jpg" alt="Plan of the kitchen" loading="lazy"></a></figure><div class="txt"><div class="dims">Kitchen 3.90 × 3.35 m · island 2.10 × 0.95 m</div><h3>The kitchen</h3><p>Both kitchen walls come down, so the kitchen joins the living spaces. An L-shaped fluted-glass screen in oak frames slides out to close it when you cook something loud or messy.</p><ul><li>Tall bank: integrated fridge, oven and microwave at eye level, the larder right beside it</li><li>Travertine worktop and splashback, open oak shelves lit from below</li><li>Fluted-oak island with a travertine waterfall top and 4 stools</li><li>The washing up goes to the dirty kitchen in the utility room</li></ul><div class="go"><a href="3d.html#island" aria-label="3D at the island: The kitchen">3D at the island →</a><a href="package.html#e1" aria-label="Kitchen elevations: The kitchen">Kitchen elevations →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-living.jpg" alt="Plan of family living" loading="lazy"></a></figure><div class="txt"><div class="dims">Family living 3.77 × 5.34 m</div><h3>Family living</h3><p>The everyday room sits in the garden bay, a step from the lawn. The oak panel wall from your video closes it off from the reception when the kids are up and guests are over.</p><ul><li>Oak slats on acoustic felt behind the TV: it backs onto the office</li><li>A deep corner sofa in ivory bouclé, sage and terracotta linen cushions</li><li>Round travertine table on a wool rug</li><li>3 m sliding doors to the terrace</li></ul><div class="go"><a href="3d.html#living" aria-label="3D: Family living">3D →</a><a href="package.html#e5" aria-label="TV wall elevation: Family living">TV wall elevation →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-openplan.jpg" alt="Plan of reception" loading="lazy"></a></figure><div class="txt"><div class="dims">Sitting end of the same room, 3.79 × 8.70 m</div><h3>Reception</h3><p>The hosting room: two sofas facing across a travertine table, the garden door beside them, and the whole of the open plan in view. With the panels open, 20 to 30 guests move freely.</p><ul><li>Two sofas and two lounge chairs</li><li>Art above the west sofa and the piano</li><li>Garden door to the pergola terrace</li></ul><div class="go"><a href="3d.html#reception" aria-label="3D: Reception">3D →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-kids.jpg" alt="Plan of the kids' room" loading="lazy"></a></figure><div class="txt"><div class="dims">Kids' room 3.92 × 4.32 m</div><h3>The kids' room</h3><p>One room for both children for the next ten years: a toddler bed and a cot now, two beds and two desks later, and a timber deck outside the sliding door.</p><ul><li>Wardrobe wall along the corridor side</li><li>Changing unit now, a desk later</li><li>Soft sage accents, oak floor</li></ul><div class="go"><a href="3d.html#kids" aria-label="3D: The kids' room">3D →</a><a href="plan.html" aria-label="Now vs later on the plan: The kids' room">Now vs later on the plan →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-master.jpg" alt="Plan of master bedroom" loading="lazy"></a></figure><div class="txt"><div class="dims">Master bedroom 3.85 × 4.96 m</div><h3>Master bedroom</h3><p>A calm room with its own door to a private gravel courtyard, the dressing room and bath behind.</p><ul><li>Upholstered bed between two oak bedside tables, lamps on switched sockets</li><li>A pair of dune prints above the bed</li><li>Bench at the foot of the bed</li></ul><div class="go"><a href="3d.html#master" aria-label="3D: Master bedroom">3D →</a></div></div></article><article class="room"><figure class="shot"><a href="plan.html"><img src="img/room-garden.jpg" alt="Plan of the garden" loading="lazy"></a></figure><div class="txt"><div class="dims">Garden 17.90 × 8.62 m, facing south-south-east</div><h3>The garden</h3><p>The garden is designed for kids and for guests: a pergola terrace at floor level with an outdoor lounge, dining for 10 and an outdoor kitchen, a play lawn, and tall screen hedges against the blocks that overlook it.</p><ul><li>Aluminium louvred pergola, bronze</li><li>Outdoor kitchen: BBQ, sink, prep</li><li>Play lawn with a playhouse and decks outside the bedrooms</li><li>Planting still to design together</li></ul><div class="go"><a href="3d.html#garden" aria-label="3D on the lawn: The garden">3D on the lawn →</a></div></div></article></div>
         <aside class="walkpane" aria-label="The rooms in 3D"><div class="walkframe" id="walkframe"></div>
-          <div class="walkcap"><span><b id="walkname">Arrival and dining</b> · Rev 3.1 · open kitchen, in 3D, flying to each room as you read</span><a id="walkopen" href="3d.html?plan=c">Open in 3D →</a></div></aside></div>
+          <div class="walkcap"><span><b id="walkname">Arrival and dining</b> · The Closing Kitchen, in 3D, flying to each room as you read</span><a id="walkopen" href="3d.html?plan=c">Open in 3D →</a></div></aside></div>
     </section>
 
     <section id="working" role="tabpanel" aria-labelledby="tab-working" class="band" tabindex="0" hidden>
@@ -357,14 +356,14 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
         <div class="top"><h3 id="todo-h">Waiting on you</h3><span>3 open</span></div>
         <p>What I need from you to keep going. I'll tick each one off here when it's in.</p>
         <ul>
-          <li><div><b>Choose the layout: Proposal 1, Rev 3.1, Rev 4 or Rev 5 · Arches</b><p>Andrew's Proposal 1; an open kitchen with a fluted-glass screen (Rev 3.1); fully open plan (Rev 4); or Proposal 1 with three round arches (Rev 5). Compare them on the <a href="plan.html">plan</a>, <a href="3d.html">in 3D</a>, or <a href="compare.html">two side by side</a>; the <a href="choose.html">choose page</a> asks six questions and shows which ones fit. Once you choose, I update the design package and the room descriptions to match.</p></div></li>
+          <li><div><b>Choose the layout: The Foyer, The Closing Kitchen, The Big Island or The Arches</b><p>The architect's plan with a foyer; a kitchen that closes behind fluted glass; a fully open plan round a big island; or the architect's plan with three round arches. Compare them on the <a href="plan.html">plan</a>, <a href="3d.html">in 3D</a>, or <a href="compare.html">two side by side</a>; the <a href="choose.html">choose page</a> asks six questions and shows which ones fit. Once you choose, I update the design package and the room descriptions to match.</p></div></li>
           <li><div><b>Choose the real furniture</b><p>The final photoreal renders stay on hold until you've picked it, so they show what you'll actually live with.</p></div></li>
           <li><div><b>Ask the compound about the garden</b><p>What they allow for the pergola or motorised shades, and for the <a href="plan.html#garden">boundary</a>: the height, the fins and the wall. The boundary design depends on their answer.</p></div></li>
         </ul>
       </div>
       <ol class="road">
         <li><span class="no">1</span><div><h3>Brief and survey</h3><p>Your household, must-haves and style photos; the architect's as-built plan and the site video, read and redrawn in centimetres.</p></div><span class="chip done">Done</span></li>
-        <li class="cur"><span class="no">2</span><div><h3>Layout</h3><p>Where every room, wall, door and big piece of furniture goes. Four options to compare: Andrew's Proposal 1 (28 Sep), Rev 3.1 (open kitchen with a glass screen), Rev 4 (fully open plan, from the original drawing) and Rev 5 · Arches (11 Dec). Your walkthrough feedback closes it.</p></div><span class="chip now">Your feedback</span></li>
+        <li class="cur"><span class="no">2</span><div><h3>Layout</h3><p>Where every room, wall, door and big piece of furniture goes. Four options to compare: The Foyer (the architect's plan), The Closing Kitchen, The Big Island and The Arches. Your walkthrough feedback closes it.</p></div><span class="chip now">Your feedback</span></li>
         <li><span class="no">3</span><div><h3>Look and feel</h3><p>The style from your 82 references: warm white, light oak, travertine, sage and brushed brass. Samples once you lean one way.</p></div><span class="chip">Started</span></li>
         <li><span class="no">4</span><div><h3>Room by room</h3><p>Kitchen, bathrooms, joinery, lighting plan, flooring, ceilings, and the furniture layout with real dimensions.</p></div><span class="chip">Next</span></li>
         <li><span class="no">5</span><div><h3>3D</h3><p>An interactive 3D model of the apartment that you can orbit and walk through in your browser, with materials applied, plus a few perspective images per room. The model is accurate and good enough to make decisions from. The final photoreal renders come once the layout is final and your real furniture is chosen.</p></div><span class="chip">Started</span></li>
@@ -484,7 +483,7 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
     document.getElementById('walkopen').href='3d.html?plan=c#'+want; var A=api(); if(A)A.fly(want); }
   function start(){ if(ifr||!wide.matches||panel.hidden||(navigator.connection&&navigator.connection.saveData))return;
     box.classList.add('live'); ifr=document.createElement('iframe'); ifr.title='The rooms in the 3D model';
-    ifr.src='3d.html?embed=1&plan=c#'+arts[0].getAttribute('data-view'); fr.appendChild(ifr);   // Rev 3.1, the design the rooms describe
+    ifr.src='3d.html?embed=1&plan=c#'+arts[0].getAttribute('data-view'); fr.appendChild(ifr);   // The Closing Kitchen, the design the rooms describe
     var t=setInterval(function(){ var A=api(); if(A){ clearInterval(t); if(want)A.fly(want);
       try{ var st=ifr.contentDocument.createElement('style'); st.textContent='#zhome,#z11{display:none!important}'; ifr.contentDocument.head.appendChild(st); }catch(e){} } },400);   // a quiet frame: no door or 1:1 buttons
     go(cur||arts[0]); }
@@ -493,6 +492,8 @@ dialog.lb::backdrop{background:rgba(12,12,12,.95)}
   new MutationObserver(start).observe(panel,{attributes:true,attributeFilter:['hidden']}); start();
   wide.addEventListener('change',function(){ if(!wide.matches)box.classList.remove('live'); else if(ifr)box.classList.add('live'); else start(); });
 })();
+
+(function(){ var v=document.getElementById('dayfilm'); if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return; var by=false; new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(v.paused&&!by)v.play().catch(function(){}); } else if(!v.paused){ v.pause(); } },{threshold:.5}).observe(v); v.addEventListener('click',function(){ by=!v.paused; }); })();   // the film plays when you reach it, without sound
 </script>
 <footer><div class="wrap fgrid">
   <div><div class="fname"><b>AZAD</b> Apartment</div><span>195 m² + 90 m² garden, ground floor</span><span>AZAD, New Cairo</span><span>Interior architecture, from the concrete shell</span></div>

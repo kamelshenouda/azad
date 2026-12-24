@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Compare layouts in 3D · AZAD</title>
+<meta property="og:title" content="Compare layouts in 3D · AZAD"><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Two layouts of a 195 m² apartment with a garden, side by side in 3D: move in one and the other follows.">
 <meta name="description" content="Two layouts of a 195 m² apartment with a garden, side by side in 3D: move in one and the other follows.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&display=swap">
@@ -56,7 +57,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 /* phones: the two views stack, so the pickers say top and bottom */
 @media (max-width:760px){ main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   header{padding:2px 12px 8px;gap:4px}
-  .top nav{font-size:12.5px;gap:0 10px} .top nav a{min-height:40px}
+  .top nav{font-size:12.5px;gap:0;flex-wrap:nowrap;justify-content:space-between;width:100%;letter-spacing:-.01em} .top nav a{min-height:40px}
   header h1,.top .sp,p.note{display:none}
   .lr .lrw{display:none} .lr .tb{display:inline}
   .ctl{gap:6px 8px} .ctl .grp{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
@@ -69,7 +70,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 </style>
 <header>
   <div class="top">
-    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="plan.html">Plan</a><a href="3d.html">3D<span class="lw">&nbsp;walkthrough</span></a><a href="compare.html" aria-current="page">Compare</a><a href="choose.html">Choose</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
+    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D<span class="lw">&nbsp;walkthrough</span></a><a href="compare.html" aria-current="page">Compare</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
     <span class="sp"></span>
     <h1>Compare two layouts</h1>
   </div>
@@ -95,16 +96,16 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 <p class="vh" id="live" aria-live="polite"></p>
 <script>
 (function(){
-  var PLANS=[['p1','Proposal 1','Andrew’s design: a foyer at the door, the kitchen opened to dining','Proposal 1'],
-    ['p5','Rev 5 · Arches','Proposal 1’s walls with three round arches and a plaster foyer arch','Rev 5'],
-    ['d','Rev 4 · Open plan','Kitchen, dining and living as one room','Rev 4'],
-    ['c','Rev 3.1 · Open kitchen','An open kitchen with an island beside the living room','Rev 3.1'],
-    ['g1','Glass room · reception','Proposal 1 with a glass garden room off the reception, 18.6 m²: a study','Glass room 1'],
-    ['g2','Glass room · reception + living','Proposal 1 with one glass room across the reception and the living room, 30.2 m²: a study','Glass room 2'],
+  var PLANS=[['p1','The Foyer','The architect’s design: a foyer at the door, the kitchen opened to dining','The Foyer'],
+    ['p5','The Arches','The Foyer’s walls with three round arches and a plaster foyer arch','The Arches'],
+    ['d','The Big Island','Kitchen, dining and living as one room','The Big Island'],
+    ['c','The Closing Kitchen','An open kitchen with an island beside the living room','The Closing Kitchen'],
+    ['g1','Glass room · reception','The Foyer with a glass garden room off the reception, 18.6 m²: a study','Glass room 1'],
+    ['g2','Glass room · reception + living','The Foyer with one glass room across the reception and the living room, 30.2 m²: a study','Glass room 2'],
     ['existing','As built','The apartment today: an empty shell, walls, doors and windows only','As built']];
-  var Q=new URLSearchParams(location.search), A=Q.get('a')||'p1', B=Q.get('b')||'p5', V=Q.get('v');
+  var Q=new URLSearchParams(location.search), A=Q.get('a')||'c', B=Q.get('b')||'p5', V=Q.get('v');
   function known(k){ return PLANS.some(function(p){ return p[0]===k; }); }
-  if(!known(A))A='p1'; if(!known(B)||B===A)B=A==='p5'?'p1':'p5';
+  if(!known(A))A='p1'; if(!known(B)||B===A)B=A==='p5'?'c':'p5';
   var fa=document.getElementById('fa'), fb=document.getElementById('fb'), pa=document.getElementById('pa'), pb=document.getElementById('pb'), link=document.getElementById('link'),
       hr=document.getElementById('hour'), hrv=document.getElementById('hourv'), live=document.getElementById('live');
   var phone=matchMedia('(max-width:760px)');
