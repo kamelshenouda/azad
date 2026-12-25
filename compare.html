@@ -20,7 +20,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.4 var(--displ
 a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{display:flex;flex-direction:column;gap:6px;padding:8px 16px 10px;border-bottom:1px solid var(--line);background:var(--sheet)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
-.top nav{display:flex;flex-wrap:wrap;gap:2px 14px;font:500 13px var(--display)}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 18px;font:500 14px var(--display)}
 .top nav a{color:var(--muted);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .top nav a:hover{color:var(--accent);text-decoration:underline}
 .top nav a.home{font-weight:600;color:var(--ink)}
@@ -59,9 +59,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   header{padding:2px 12px 8px;gap:4px}
   .top nav{font-size:12.5px;gap:0;flex-wrap:nowrap;justify-content:space-between;width:100%;letter-spacing:-.01em} .top nav a{min-height:40px}
   header h1,.top .sp,p.note{display:none}
-  .lr .lrw{display:none} .lr .tb{display:inline}
+  .lr .lrw,.lr .tb{display:none}
   .ctl{gap:6px 8px} .ctl .grp{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
-  .ctl .grp label{min-width:0} .ctl .grp select{flex:1;min-width:0;min-height:40px;font-size:14px}
+  .ctl .grp label{min-width:0} .ctl .grp select{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 2px 6px 6px;letter-spacing:-.01em}
   .ctl .tm input[type=range]{width:84px} .lw{display:none} .sh{display:inline} button.cp{padding:6px 10px} .ctl{flex-wrap:nowrap} .ctl .grp{flex-wrap:nowrap} .ctl{display:grid;grid-template-columns:auto 1fr auto} .ctl .grp{grid-column:1/-1}
   .go{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .go button{flex:none;min-height:36px}
   .card{top:auto;bottom:10px;padding:5px 9px} .card small{display:none} }
@@ -70,7 +70,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 </style>
 <header>
   <div class="top">
-    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D<span class="lw">&nbsp;walkthrough</span></a><a href="compare.html" aria-current="page">Compare</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
+    <nav aria-label="Site"><a class="home" href="index.html">← AZAD</a><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html" aria-current="page">Compare</a><a href="renders.html">Renders</a><a href="package.html">Package</a></nav>
     <span class="sp"></span>
     <h1>Compare two layouts</h1>
   </div>
@@ -103,7 +103,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
     ['g1','Glass room · reception','The Foyer with a glass garden room off the reception, 18.6 m²: a study','Glass room 1'],
     ['g2','Glass room · reception + living','The Foyer with one glass room across the reception and the living room, 30.2 m²: a study','Glass room 2'],
     ['existing','As built','The apartment today: an empty shell, walls, doors and windows only','As built']];
-  var Q=new URLSearchParams(location.search), A=Q.get('a')||'c', B=Q.get('b')||'p5', V=Q.get('v');
+  var Q=new URLSearchParams(location.search), PK=(function(){ try{ return (JSON.parse(localStorage.getItem('azad-choice')||'null')||{}).p; }catch(e){} })(), A=Q.get('a')||PK||'c', B=Q.get('b')||(A==='p5'?'c':'p5'), V=Q.get('v');
   function known(k){ return PLANS.some(function(p){ return p[0]===k; }); }
   if(!known(A))A='p1'; if(!known(B)||B===A)B=A==='p5'?'c':'p5';
   var fa=document.getElementById('fa'), fb=document.getElementById('fb'), pa=document.getElementById('pa'), pb=document.getElementById('pb'), link=document.getElementById('link'),
@@ -125,7 +125,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
       l[0].href='3d.html?plan='+encodeURIComponent(k); l[0].textContent='Open in 3D';
       l[1].href='plan.html#'+({existing:'as-built',p1:'proposal-1',c:'rev-3-1',d:'rev-4',p5:'rev-5-arches',g1:'glass-room-reception',g2:'glass-room-living'}[k]||''); l[1].textContent='See it on the plan'; c.appendChild(a); } }
   function quiet(w){ try{ var st=w.document.createElement('style');   // the comparison needs only the view: no editor, no 1:1, no change markers
-      st.textContent='#z2d,#z11,.chg,#zundo{display:none!important}.app .stage{position:absolute!important;inset:0!important}'; w.dispatchEvent(new Event('resize')); w.document.head.appendChild(st); }catch(e){} }
+      st.textContent='#z2d,#z11,#zphoto,.chg,#zundo{display:none!important}.app .stage{position:absolute!important;inset:0!important}'; w.dispatchEvent(new Event('resize')); w.document.head.appendChild(st); }catch(e){} }
   function hook(f){ f.addEventListener('load',function(){
     var tries=0, t=setInterval(function(){ var w; try{ w=f.contentWindow; }catch(e){ clearInterval(t); return; }
       if(w&&w.AZAD_READY){ clearInterval(t); quiet(w); f.dataset.k&&drawCard(f,f.dataset.k,false);
@@ -164,4 +164,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 })();
 </script>
 
+<script>
+// the layout picked on the choose page follows the visitor: the site's own links open on it
+(function(){ var k=null; try{ k=(JSON.parse(localStorage.getItem('azad-choice')||'null')||{}).p; }catch(e){} var N={p1:['proposal-1','The Foyer'],c:['rev-3-1','The Closing Kitchen'],d:['rev-4','The Big Island'],p5:['rev-5-arches','The Arches']}; if(!N[k])return;
+  [].forEach.call(document.querySelectorAll('a[href="3d.html"]'),function(a){ a.href='3d.html?plan='+k; }); [].forEach.call(document.querySelectorAll('a[href="plan.html"]'),function(a){ a.href='plan.html#'+N[k][0]; });
+  [].forEach.call(document.querySelectorAll('a[href="compare.html"]'),function(a){ a.href='compare.html?a='+k+'&b='+(k==='p5'?'c':'p5'); });
+  var h=/renders/.test(location.pathname)&&document.querySelector('h2.sec#'+{p1:'proposal-1',c:'rev-3-1',d:'rev-4',p5:'rev-5'}[k]); if(h){ var y=document.createElement('span'); y.className='yours'; y.textContent='Your pick'; h.appendChild(y); var j=document.querySelector('.jump a[href="#'+h.id+'"]'); if(j){ j.classList.add('yours1'); j.parentNode.parentNode.insertBefore(j.parentNode,j.parentNode.parentNode.firstChild); } }
+  var t=document.getElementById('drawnfor'); if(t&&k!=='c')t.querySelector('b').nextSibling.textContent=' ',t.querySelector('b').textContent='You picked '+N[k][1]+'. These drawings are still for The Closing Kitchen, and are redrawn for your layout once it is final.'; })();
+</script>
 </html>

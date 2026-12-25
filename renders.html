@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<style>.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.sitenav a{color:var(--ink2);text-decoration:none}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent);text-decoration:underline}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:16px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:13px;gap:0 12px;align-items:center}.sitenav a{display:inline-flex;align-items:center;min-height:44px}.sitenav > span{gap:0;flex:1 1 100%;min-width:0;justify-content:space-between}.sitenav > span a{padding:0 5px;min-width:44px;justify-content:center;letter-spacing:.02em;text-transform:none}.sitenav > span a:first-child{padding-left:0}.sitenav > span a:last-child{padding-right:0}}@media (max-width:760px){.panel > .sitenav > span a{min-width:0!important;padding:0 6px!important}}@media (min-width:761px){.panel > .sitenav > span{flex-wrap:wrap!important;gap:4px 14px!important}}</style><meta charset="utf-8">
-<title>Renders: AZAD Apartment in two layouts</title>
-<meta property="og:title" content="Renders: AZAD Apartment in two layouts"><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Photoreal renders of the AZAD apartment in two candidate layouts, The Foyer and The Closing Kitchen.">
-<meta name="description" content="Photoreal renders of the AZAD apartment in two candidate layouts, The Foyer and The Closing Kitchen.">
+<style>h1:not(.panel h1){font-size:clamp(28px,3vw,38px)!important;font-weight:600!important;letter-spacing:-.02em}.sitenav{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font:500 14px/1.4 var(--display)}.sitenav a{color:var(--ink2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sitenav a:hover,.sitenav a:focus-visible{color:var(--accent)}.sitenav .home{font-weight:600;color:var(--ink)}.sitenav > span{display:flex;gap:0 18px}.panel > .sitenav a{min-height:28px}.sitenav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}@media (max-width:760px){.sitenav{font-size:12.5px;gap:0 8px;flex-wrap:nowrap;letter-spacing:-.01em}.sitenav .home{white-space:nowrap}.sitenav > span{gap:0;flex:1 1 auto;min-width:0;justify-content:space-between}.sitenav > span a{padding:0 2px;justify-content:center}}@media (max-width:760px){.panel > .sitenav > span a{min-width:0!important;padding:0 6px!important}}@media (min-width:761px){.panel > .sitenav > span{flex-wrap:wrap!important;gap:4px 14px!important}}</style><meta charset="utf-8">
+<title>Renders: AZAD Apartment in four layouts</title>
+<meta property="og:title" content="Renders: AZAD Apartment in four layouts"><meta property="og:type" content="website"><meta property="og:image" content="img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Photoreal renders of the AZAD apartment in its four candidate layouts, room by room.">
+<meta name="description" content="Photoreal renders of the AZAD apartment in its four candidate layouts, room by room.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&display=swap">
@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);padding-inline:20px;padding-block:28px 64px}
-.wrap{max-width:1280px;margin:0 auto;display:grid;gap:44px}
+.wrap{max-width:1280px;margin:0 auto;display:grid;gap:34px}
 header{display:grid;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:22px}
 .eyebrow{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 h1{margin:0;font:800 clamp(38px,6vw,64px)/1.02 var(--display);font-stretch:78%;text-wrap:balance}
@@ -48,11 +48,11 @@ figure img{cursor:zoom-in}
 .cmp input:focus-visible ~ .bar{background:var(--accent)}
 .cmp input:focus-visible ~ .bar::after{background:var(--accent);color:#fff}
 dialog.lb{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border:0;background:rgba(10,11,12,.96);color:#E8E6E1}
-dialog.lb[open]{display:grid;grid-template-rows:1fr auto}
+dialog.lb[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 dialog.lb::backdrop{background:rgba(10,11,12,.96)}
-.lb .imgwrap{display:grid;place-items:center;min-height:0;padding:12px}
-.lb img{max-width:100%;max-height:100%;object-fit:contain;border:0;background:none;cursor:default}
-.lb .cap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px 16px;font:14px/1.4 var(--body)}
+.lb .imgwrap{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;padding:12px;overflow:hidden}
+.lb .imgwrap img{width:100%;height:100%;object-fit:contain;border:0;background:none;cursor:default}
+.lb .cap{background:#0A0B0C;position:relative;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px 16px;font:14px/1.4 var(--body)}
 .lb .cap b{font:700 18px var(--display);font-stretch:88%;margin-right:10px}
 .lb button{appearance:none;border:1px solid #4A4F54;background:#1A1D20;color:#E8E6E1;font:600 14px var(--mono);border-radius:6px;padding:8px 12px;cursor:pointer}
 .lb button:focus-visible{outline:2px solid #8DB6D1;outline-offset:2px}
@@ -67,6 +67,7 @@ h1{font-weight:500!important;letter-spacing:-.015em!important}
 h2{font-weight:500!important;letter-spacing:-.01em}
 h3{font-weight:600}
 h2.sec{margin:0;font-size:clamp(26px,3vw,34px);font-weight:600!important;scroll-margin-top:16px}
+.yours{display:inline-block;margin-left:12px;padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff;font:600 13px var(--display);vertical-align:middle} .jump a.yours1{border-color:var(--accent);color:var(--accent)}
 p.sec{margin:0;color:var(--ink2,#555);max-width:70ch}
 .sechead{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:28px}
 header + .sechead{border-top:0;padding-top:0}
@@ -96,17 +97,16 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 
 <div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD Apartment: home">← <span class="hn">AZAD Apartment</span></a><span><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="renders.html" aria-current="page">Renders</a><a href="package.html">Package</a></span></nav>
+  <nav class="sitenav" aria-label="Site"><a class="home" href="index.html" aria-label="AZAD: home">← AZAD</a><span><a href="choose.html">Choose</a><a href="plan.html">Plan</a><a href="3d.html">3D</a><a href="compare.html">Compare</a><a href="renders.html" aria-current="page">Renders</a><a href="package.html">Package</a></span></nav>
   <header>
-    <div class="eyebrow">Renders · three layouts: The Arches, The Foyer and The Closing Kitchen · and a glass garden room</div>
+    <div class="eyebrow">Renders · the four layouts · and a glass garden room</div>
     <h1>AZAD Apartment, rendered</h1>
-    <p>Photoreal images made from the same centimetre-accurate model as <a href="plan.html">the plan</a> and the <a href="3d.html">3D walkthrough</a>. The light is simulated: Cairo sun and sky, reflections on the polished floor, warm LED coves. Walls, doors and furniture are at their true sizes. Click or tap any image to see it full screen.</p>
-    <p>The layout isn't final yet. These views show three of the four candidates: <b>The Arches</b>, with its round arches, <b>The Foyer</b>, the architect's plan with the kitchen behind an oak utility wall, and <b>The Closing Kitchen</b>, an open kitchen behind a fluted-glass screen. <a href="choose.html">See what each one does differently →</a></p>
-    <ul class="jump" aria-label="On this page"><li><a href="#rev-5">The Arches<b>19</b></a></li><li><a href="#proposal-1">The Foyer<b>6</b></a></li><li><a href="#rev-3-1">The Closing Kitchen<b>6</b></a></li><li><a href="#noon-evening">Noon to evening</a></li><li><a href="#glass-room">Glass room<b>9</b></a></li><li><a href="#notes">What's real</a></li></ul>
+    <p>All four candidate homes, at true size, by day and in the evening: <b>The Arches</b> in every room and up close, then <b>The Foyer</b>, <b>The Closing Kitchen</b> and <b>The Big Island</b> in the same six rooms and light, so you can compare them fairly. Tap any picture to see it full screen.</p>
+    <ul class="jump" aria-label="On this page"><li><a href="#rev-5">The Arches<b>23</b></a></li><li><a href="#proposal-1">The Foyer<b>6</b></a></li><li><a href="#rev-3-1">The Closing Kitchen<b>6</b></a></li><li><a href="#rev-4">The Big Island<b>6</b></a></li><li><a href="#glass-room">Glass room<b>9</b></a></li><li><a href="#notes">What’s real</a></li></ul>
   </header>
 
   <div class="sechead"><h2 class="sec" id="rev-5">The Arches, room by room</h2>
-  <p class="sec">The Foyer's plan with three round arches, limewash walls, travertine and light oak, furnished in every room. These are the newest renders.</p></div>
+  <p class="sec">The Foyer's plan with three round arches, limewash walls, travertine and light oak, furnished in every room.</p></div>
 
   <figure data-plan="The Arches">
     <img src="renders/rev5/r5-living.jpg" alt="The Arches, living room: From the garden doors: the 75-inch TV on a low oak console, cream sofa, bouclé armchair, round oak table, and the corridor arch on the far wall" width="1680" height="1050" fetchpriority="high">
@@ -119,8 +119,8 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <figcaption><b>Foyer</b><span>Just inside the front door. The new foyer arch opens onto the kitchen bar, the dining table and the garden.</span><small>Arriving · Day · wide view</small></figcaption>
     </figure>
     <figure data-plan="The Arches">
-    <img src="renders/rev5/r5-kitchen.jpg" alt="The Arches, kitchen: The island under three cement bells. The foyer arch is on the left, the corridor arch on the right" width="1680" height="1050" loading="lazy">
-    <figcaption><b>Kitchen</b><span>The island under three cement bells. The foyer arch is on the left, the corridor arch on the right.</span><small>Kitchen and dining · Day · wide view</small></figcaption>
+    <img src="img/choose/p5-kitchen.jpg" alt="The Arches, kitchen: The island under three cement bells. The foyer arch is on the left, the corridor arch on the right" width="1680" height="1050" loading="lazy">
+    <figcaption><b>Kitchen</b><span>The island under three cement bells. On the right, the arch to the corridor and the one behind it.</span><small>Kitchen and dining · Day · wide view</small></figcaption>
     </figure>
   </div>
 
@@ -135,8 +135,8 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <figcaption><b>Dining</b><span>Dining for eight under a textured cement pendant.</span><small>Kitchen and dining · Day · wide view</small></figcaption>
     </figure>
     <figure data-plan="The Arches">
-    <img src="renders/rev5/r5-master.jpg" alt="The Arches, master bedroom: Oak floor, upholstered bed and bedside lamps" width="1680" height="1050" loading="lazy">
-    <figcaption><b>Master bedroom</b><span>Oak floor, upholstered bed and bedside lamps.</span><small>Bedrooms · Day · wide view</small></figcaption>
+    <img src="img/choose/p5-master.jpg" alt="The Arches, master bedroom: The bed, and past its foot the dressing, open to the room" width="1680" height="1050" loading="lazy">
+    <figcaption><b>Master bedroom</b><span>The bed, and past its foot the dressing, open to the room.</span><small>From the corridor door</small></figcaption>
     </figure>
   </div>
 
@@ -148,6 +148,26 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <figure data-plan="The Arches">
     <img src="renders/rev5/r5-dusk.jpg" alt="The Arches, terrace at dusk: The same corner in the evening, with the pergola lights and the rooms lit behind the glass." width="1680" height="1050" loading="lazy">
     <figcaption><b>Terrace at dusk</b><span>The same corner in the evening, with the pergola lights and the rooms lit behind the glass.</span><small>Outside · Dusk · wide view</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="sechead"><h2 class="sec" id="close">The Arches, up close</h2>
+  <p class="sec">What your hand and your eye meet: oak, travertine, linen and clay.</p></div>
+
+  <div class="pair">
+    <figure data-plan="The Arches">
+      <img src="renders/rev5/r5-d-table.jpg" alt="The Arches, close up: Eight places in the oak’s own colours, and a clear vase of white branches." width="1680" height="1050" loading="lazy">
+      <figcaption><b>The table, laid</b><span>Eight places in the oak’s own colours, and a clear vase of white branches.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+  </div>
+
+  <div class="pair">
+    <figure data-plan="The Arches">
+      <img src="renders/rev5/r5-d-bar.jpg" alt="The Arches, close up: The oak bar around the pale island." width="1680" height="1050" loading="lazy">
+      <figcaption><b>At the bar</b><span>The oak bar around the pale island.</span></figcaption>
     </figure>
   </div>
 
@@ -166,7 +186,7 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
   <div class="pair">
     <figure data-plan="The Arches">
-    <img src="renders/rev5/r5-evening.jpg" alt="The Arches, living room at dusk: The living room in the evening, the pendants and lamps on" width="1680" height="1050" loading="lazy">
+    <img src="img/choose/p5-evening.jpg" alt="The Arches, living room at dusk: The living room in the evening, the pendants and lamps on" width="1680" height="1050" loading="lazy">
     <figcaption><b>Living room at dusk</b><span>The living room in the evening, the pendants and lamps on.</span><small>Outside · Dusk · wide view</small></figcaption>
     </figure>
     <figure data-plan="The Arches">
@@ -175,18 +195,7 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     </figure>
   </div>
 
-  <div class="pair">
-    <figure data-plan="The Arches">
-    <img src="renders/rev5/r5-hall.jpg" alt="The Arches, hall and corridor: From the hall, two arches in a row lead down the bedroom corridor to the living room" width="1680" height="1050" loading="lazy">
-    <figcaption><b>Hall and corridor</b><span>From the hall, two arches in a row lead down the bedroom corridor to the living room.</span><small>Arriving · Day · wide view</small></figcaption>
-    </figure>
-    <figure data-plan="The Arches">
-    <img src="renders/rev5/r5-dressing.jpg" alt="The Arches, open dressing: Floor-to-ceiling oak wardrobes along the dressing wall" width="1680" height="1050" loading="lazy">
-    <figcaption><b>Open dressing</b><span>Floor-to-ceiling oak wardrobes along the dressing wall.</span><small>Bedrooms · Day · wide view</small></figcaption>
-    </figure>
-  </div>
-
-  <div class="pair">
+<div class="pair">
     <figure data-plan="The Arches">
     <img src="renders/rev5/r5-bed1.jpg" alt="The Arches, bedroom 1: The home office: a desk by the garden window, and a sofa bed for grandparents who stay over" width="1680" height="1050" loading="lazy">
     <figcaption><b>Bedroom 1</b><span>The home office: a desk by the garden window, and a sofa bed for grandparents who stay over.</span><small>Bedrooms · Day · wide view</small></figcaption>
@@ -215,91 +224,112 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
   </details>
 
-  <details class="more" id="earlier"><summary>Earlier renders: The Foyer and The Closing Kitchen<span>from September, before the newest materials and light</span></summary>
-
-  <div class="sechead"><h2 class="sec" id="proposal-1">The Foyer · the kitchen and dining</h2>
-  <p class="sec">The Foyer with the kitchen fitted out: the oak wall with the hidden utility door, the white run under the window, the grey stone island with the solid-oak L bar, and black cylinder lights. The family living room isn't furnished in The Foyer yet, so it stays empty here.</p></div>
+  <div class="sechead"><h2 class="sec" id="proposal-1">The Foyer</h2>
+  <p class="sec">The architect’s plan: an oak and white kitchen, walnut furniture and black cylinder lights. The front door opens into a foyer behind a satin-glass door, and the kitchen, living and reception become one space around a 3.00 m island.</p></div>
 
   <figure data-plan="The Foyer">
-    <img src="renders/p1-kitchen.jpg" alt="The Foyer kitchen from the living room: the oak L bar round the grey stone island, four black stools, the white run and the tall oak wall" width="1920" height="1200" loading="lazy">
-    <figcaption><b>From the living room</b><span>The solid-oak bar wraps the island in an L, tucked under the grey stone. The white run on the window wall has the hob, and the tall oak wall holds the black fridge, the hidden utility door and the ovens.</span><small>Kitchen, looking toward the oak wall · Afternoon · wide view</small></figcaption>
+    <img src="img/choose/p1-living.jpg" alt="The Foyer, living room: Low walnut furniture around the garden bay, a step from the lawn." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Living room</b><span>Low walnut furniture around the garden bay, a step from the lawn.</span><small>From the garden doors</small></figcaption>
   </figure>
 
   <div class="pair">
     <figure data-plan="The Foyer">
-      <img src="renders/p1-bar.jpg" alt="Close to the corner of the oak L bar, with the island's V-groove panelling and black leather stools" width="1920" height="1200" loading="lazy">
-      <figcaption><b>The bar corner</b><span>The mitred corner of the 7 cm oak slab, the white V-groove panelling under it, and the black leather counter stools.</span><small>Kitchen island · Afternoon · wide view</small></figcaption>
+      <img src="img/choose/p1-kitchen.jpg" alt="The Foyer, kitchen: The 3.00 m island with its breakfast bar, and full-height wood around the fridge and ovens." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Kitchen</b><span>The 3.00 m island with its breakfast bar, and full-height wood around the fridge and ovens.</span><small>From the living room</small></figcaption>
     </figure>
     <figure data-plan="The Foyer">
-      <img src="renders/p1-aisle.jpg" alt="Down the 1.25 m kitchen aisle toward the tall oak wall with the hidden door between the fridge and the ovens" width="1920" height="1200" loading="lazy">
-      <figcaption><b>Down the aisle</b><span>1.25 m between the run and the island. Ahead, the oak wall: the fridge, the flush door to the utility, and the oven with the microwave above.</span><small>Kitchen aisle, looking toward the oak wall · Afternoon · wide view</small></figcaption>
+      <img src="img/choose/p1-entrance.jpg" alt="The Foyer, walking in: One step past the foyer’s glass door: the island, the table and two garden doors full of light." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Walking in</b><span>One step past the foyer’s glass door: the island, the table and two garden doors full of light.</span><small>Just inside the front door</small></figcaption>
     </figure>
   </div>
 
+  <details class="more"><summary>More of The Foyer<span>the children’s room, the evening and the master bedroom</span></summary>
   <figure data-plan="The Foyer">
-    <img src="renders/p1-west.jpg" alt="From the utility end of the kitchen toward the foyer: the island and sink on the left, the hob and wall cupboards on the right, the tall oak larder ahead" width="1920" height="1200" loading="lazy">
-    <figcaption><b>From the utility end</b><span>Standing by the oak wall, looking toward the foyer: the black double sink in the island, the hob under the wall cupboards and their LED strip, and the tall oak larder against the foyer screen.</span><small>Kitchen, looking toward the foyer · Afternoon · wide view</small></figcaption>
+    <img src="img/choose/p1-evening.jpg" alt="The Foyer, evening: The same room for a film or a long talk, lit by lamps at the height you sit." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Evening</b><span>The same room for a film or a long talk, lit by lamps at the height you sit.</span><small>The living room after sunset, the lamps on</small></figcaption>
   </figure>
-
   <div class="pair">
     <figure data-plan="The Foyer">
-      <img src="renders/p1-dining.jpg" alt="The oak dining table for eight with cream upholstered chairs, seen from the reception toward the garden" width="1920" height="1200" loading="lazy">
-      <figcaption><b>Dining for 8</b><span>The solid-oak table with rounded ends and two grooves along the top, and eight cream chairs on oak frames. Its long side runs parallel to the right-hand wall and the kitchen.</span><small>Reception, looking toward the garden · Afternoon · wide view</small></figcaption>
+      <img src="img/choose/p1-kids.jpg" alt="The Foyer, children’s room: Two beds under the garden window, desks and toys opposite." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Children’s room</b><span>Two beds under the garden window, desks and toys opposite.</span><small>From the door, toward the garden window</small></figcaption>
     </figure>
     <figure data-plan="The Foyer">
-      <img src="renders/p1-dining2.jpg" alt="From the garden side of the reception: the dining table in front of the kitchen's oak L bar and island" width="1920" height="1200" loading="lazy">
-      <figcaption><b>Dining and kitchen together</b><span>From the garden end of the reception: the table, the oak L bar and the island behind it.</span><small>Reception, from the garden end · Afternoon · wide view</small></figcaption>
+      <img src="img/choose/p1-master.jpg" alt="The Foyer, master bedroom: The bed, and past its foot the dressing, open to the room." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Master bedroom</b><span>The bed, and past its foot the dressing, open to the room.</span><small>From the corridor door</small></figcaption>
     </figure>
   </div>
+  </details>
 
-  <div class="sechead"><h2 class="sec" id="rev-3-1">The Closing Kitchen · around the apartment</h2>
-  <p class="sec">The Closing Kitchen opens the kitchen to the family room behind a fluted-glass screen. Most of these are first-round views, with placeholder furniture; the bedrooms and bathrooms come with the next round.</p></div>
+  <div class="sechead"><h2 class="sec" id="rev-3-1">The Closing Kitchen</h2>
+  <p class="sec">The kitchen opens to the living room and the reception through seven sliding panels of fluted glass, and closes when you cook something loud. A large utility room takes the heavy washing up.</p></div>
 
   <figure data-plan="The Closing Kitchen">
-    <img src="renders/arrival.jpg" alt="Just inside the main door: the fluted-glass screen on the left, the dining table under two pendants, art on the west wall, the reception and garden beyond" width="1920" height="1200" loading="lazy">
-    <figcaption><b>Walking in</b><span>Just inside the main door. The fluted-glass kitchen screen is on the left, the dining table under its two pendants on the right, and the reception and garden ahead.</span><small>Main door, looking toward the garden · Afternoon · wide view</small></figcaption>
+    <img src="img/choose/c-living.jpg" alt="The Closing Kitchen, living room: Oak slats behind the television and a corner sofa in the garden bay." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Living room</b><span>Oak slats behind the television and a corner sofa in the garden bay.</span><small>From the garden doors</small></figcaption>
   </figure>
 
   <div class="pair">
     <figure data-plan="The Closing Kitchen">
-      <img src="renders/island.jpg" alt="From behind the island, looking across the family living room to the garden" width="1920" height="1200" loading="lazy">
-      <figcaption><b>At the island</b><span>From the island across the family room to the garden.</span><small>Kitchen island, looking toward the garden · Noon · wide view · first round</small></figcaption>
+      <img src="img/choose/c-kitchen.jpg" alt="The Closing Kitchen, kitchen: Travertine worktop and splashback, open oak shelves, and a 2.10 m island behind the glass panels." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Kitchen</b><span>Travertine worktop and splashback, open oak shelves, and a 2.10 m island behind the glass panels.</span><small>From the living room</small></figcaption>
     </figure>
     <figure data-plan="The Closing Kitchen">
-      <img src="renders/openplan.jpg" alt="From the reception corner across the reception into the family living room and kitchen" width="1920" height="1200" loading="lazy">
-      <figcaption><b>Reception to family living</b><span>With the oak panel wall open, the reception, the family room and the kitchen read as one space.</span><small>Reception corner, looking into the family room · Morning sun from the east · wide view · first round</small></figcaption>
+      <img src="img/choose/c-entrance.jpg" alt="The Closing Kitchen, walking in: The front door opens on the dining table, with the garden beyond it." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Walking in</b><span>The front door opens on the dining table, with the garden beyond it.</span><small>Just inside the front door</small></figcaption>
     </figure>
   </div>
 
+  <details class="more"><summary>More of The Closing Kitchen<span>the children’s room, the evening and the master bedroom</span></summary>
+  <figure data-plan="The Closing Kitchen">
+    <img src="img/choose/c-evening.jpg" alt="The Closing Kitchen, evening: The glass panels glow when the kitchen is lit behind them." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Evening</b><span>The glass panels glow when the kitchen is lit behind them.</span><small>The living room after sunset, the lamps on</small></figcaption>
+  </figure>
   <div class="pair">
     <figure data-plan="The Closing Kitchen">
-      <img src="renders/dining.jpg" alt="Dining table with the desk corner, shelves and art" width="1920" height="1200" loading="lazy">
-      <figcaption><b>Dining, desk, piano</b><span>The table runs across the room, a desk is in the corner, and an upright piano stands against the west wall.</span><small>Dining area · Noon · wide view · first round</small></figcaption>
+      <img src="img/choose/c-kids.jpg" alt="The Closing Kitchen, children’s room: The room a few years from now: two beds and two desks." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Children’s room</b><span>The room a few years from now: two beds and two desks.</span><small>From the door, toward the garden window</small></figcaption>
     </figure>
     <figure data-plan="The Closing Kitchen">
-      <img src="renders/kids.jpg" alt="The kids' room with the toddler bed, cot and changing unit" width="1920" height="1200" loading="lazy">
-      <figcaption><b>The kids' room</b><span>Toddler bed, cot and changing unit, with the deck outside the sliding door.</span><small>Kids’ room · Noon · wide view · first round</small></figcaption>
+      <img src="img/choose/c-master.jpg" alt="The Closing Kitchen, master bedroom: The dressing room and the bath keep their own doors." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Master bedroom</b><span>The dressing room and the bath keep their own doors.</span><small>From the corridor door</small></figcaption>
     </figure>
   </div>
+  </details>
 
-  <div class="pair">
-    <figure data-plan="The Closing Kitchen">
-      <img src="renders/garden.jpg" alt="From the lawn toward the pergola terrace, the outdoor kitchen and the living room behind the glass" width="1920" height="1200" loading="lazy">
-      <figcaption><b>The garden</b><span>From the lawn toward the pergola terrace: the outdoor kitchen, the lounge and the dining table for 10.</span><small>Lawn, looking toward the terrace · Noon · wide view · first round</small></figcaption>
-    </figure>
-  </div>
+  <div class="sechead"><h2 class="sec" id="rev-4">The Big Island</h2>
+  <p class="sec">Everything gathers round one 3.10 × 1.45 m island: cooking, homework and guests with a glass in hand. Nothing stands between it and the living room.</p></div>
 
-  <figure id="noon-evening" data-plan="The Closing Kitchen">
-    <div class="cmp" id="cmp">
-      <img src="renders/noon.jpg" alt="The arrival view at noon" width="1920" height="1200" loading="lazy">
-      <img class="top" src="renders/evening.jpg" alt="The same arrival view in the evening with warm cove lighting and pendants" width="1920" height="1200" loading="lazy">
-      <span class="tag" style="left:10px">Noon</span><span class="tag" style="right:10px">Evening</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare noon and evening">
-      <span class="bar" aria-hidden="true"></span>
-    </div>
-    <figcaption><b>Noon to evening</b><span>Drag the handle (or use the arrow keys) to compare the same arrival view at noon and after sunset. In the evening, warm LED coves light the ceiling edges and the pendants light the dining table.</span><small>The Closing Kitchen · Main door · dusk · coves and pendants on · first round</small></figcaption>
+  <figure data-plan="The Big Island">
+    <img src="img/choose/d-living.jpg" alt="The Big Island, living room: The garden bay runs on into the kitchen." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Living room</b><span>The garden bay runs on into the kitchen.</span><small>From the garden doors</small></figcaption>
   </figure>
 
+  <div class="pair">
+    <figure data-plan="The Big Island">
+      <img src="img/choose/d-kitchen.jpg" alt="The Big Island, kitchen: The largest island of the four, with full-height oak around the fridge and ovens." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Kitchen</b><span>The largest island of the four, with full-height oak around the fridge and ovens.</span><small>From the living room</small></figcaption>
+    </figure>
+    <figure data-plan="The Big Island">
+      <img src="img/choose/d-entrance.jpg" alt="The Big Island, walking in: Straight in to the dining table and the garden." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Walking in</b><span>Straight in to the dining table and the garden.</span><small>Just inside the front door</small></figcaption>
+    </figure>
+  </div>
+
+  <details class="more"><summary>More of The Big Island<span>the children’s room, the evening and the master bedroom</span></summary>
+  <figure data-plan="The Big Island">
+    <img src="img/choose/d-evening.jpg" alt="The Big Island, evening: The lamps on, the island a few steps away." width="1680" height="1050" loading="lazy">
+    <figcaption><b>Evening</b><span>The lamps on, the island a few steps away.</span><small>The living room after sunset, the lamps on</small></figcaption>
+  </figure>
+  <div class="pair">
+    <figure data-plan="The Big Island">
+      <img src="img/choose/d-kids.jpg" alt="The Big Island, children’s room: Beds by the window, floor left free to play." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Children’s room</b><span>Beds by the window, floor left free to play.</span><small>From the door, toward the garden window</small></figcaption>
+    </figure>
+    <figure data-plan="The Big Island">
+      <img src="img/choose/d-master.jpg" alt="The Big Island, master bedroom: The dressing is open to the bedroom, with the bath behind it." width="1680" height="1050" loading="lazy">
+      <figcaption><b>Master bedroom</b><span>The dressing is open to the bedroom, with the bath behind it.</span><small>From the corridor door</small></figcaption>
+    </figure>
+  </div>
   </details>
 
   <div class="sechead"><h2 class="sec" id="glass-room">A glass room in the garden · a study</h2>
@@ -352,7 +382,8 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   <div class="box" id="notes">
     <h2>What's real in these renders</h2>
     <ul>
-      <li><b>Three rounds:</b>  The Arches views are the latest.  The Foyer views and <i>Walking in</i> came just before, with the full materials and styling. Views marked "first round" came earlier and use simpler materials.</li>
+      <li><b>One light for all:</b> the four layouts are rendered under the same sun and through the same lens, each in its own finishes, and exposed so their rooms are equally bright.</li>
+      <li><b>One model:</b> every picture is made from the same centimetre-accurate model as <a href="plan.html">the plan</a> and the <a href="3d.html">3D walkthrough</a>. The walls and sizes match the plan of each layout; the 3D draws the furniture and colours more simply.</li>
       <li><b>Real:</b> the architecture and every dimension, Cairo's sun and sky, and the light bouncing between the surfaces. The sun is set by hand, not worked out from the measured 155° (south-south-east), so it is close but not exact. The lens, software and settings: Blender Cycles, denoised, wide lenses from standing height.</li>
       <li><b>Placeholders:</b> the furniture, art and décor. Every view will be rendered again with the real furniture once the layout is final, and a 360° tour will be added.</li>
       <li><b>Placeholder planting:</b> the green walls are stand-in hedges until the planting is designed.</li>
@@ -370,7 +401,7 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     <div class="cap"><div id="lbcap" aria-live="polite"></div><div class="nav"><button type="button" id="lbprev" aria-label="Previous render">←</button><button type="button" id="lbnext" aria-label="Next render">→</button><button type="button" id="lbclose" aria-label="Close">Close</button></div></div>
   </dialog>
 
-  <footer>AZAD Apartment · renders of three candidate layouts, The Arches, The Foyer and The Closing Kitchen · Blender Cycles</footer>
+  <footer>AZAD Apartment · renders of the four candidate layouts · Blender Cycles</footer>
 </div>
 <script>
 (function(){
@@ -402,4 +433,12 @@ figure img:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 <script>(function(){ function o(){ var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)), d=t&&(t.tagName==='DETAILS'?t:t.closest('details')); if(d&&!d.open){ d.open=true; t.scrollIntoView(); } } addEventListener('hashchange',o); o(); document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a)setTimeout(o,0); }); })();</script>
 
+<script>
+// the layout picked on the choose page follows the visitor: the site's own links open on it
+(function(){ var k=null; try{ k=(JSON.parse(localStorage.getItem('azad-choice')||'null')||{}).p; }catch(e){} var N={p1:['proposal-1','The Foyer'],c:['rev-3-1','The Closing Kitchen'],d:['rev-4','The Big Island'],p5:['rev-5-arches','The Arches']}; if(!N[k])return;
+  [].forEach.call(document.querySelectorAll('a[href="3d.html"]'),function(a){ a.href='3d.html?plan='+k; }); [].forEach.call(document.querySelectorAll('a[href="plan.html"]'),function(a){ a.href='plan.html#'+N[k][0]; });
+  [].forEach.call(document.querySelectorAll('a[href="compare.html"]'),function(a){ a.href='compare.html?a='+k+'&b='+(k==='p5'?'c':'p5'); });
+  var h=/renders/.test(location.pathname)&&document.querySelector('h2.sec#'+{p1:'proposal-1',c:'rev-3-1',d:'rev-4',p5:'rev-5'}[k]); if(h){ var y=document.createElement('span'); y.className='yours'; y.textContent='Your pick'; h.appendChild(y); var j=document.querySelector('.jump a[href="#'+h.id+'"]'); if(j){ j.classList.add('yours1'); j.parentNode.parentNode.insertBefore(j.parentNode,j.parentNode.parentNode.firstChild); } }
+  var t=document.getElementById('drawnfor'); if(t&&k!=='c')t.querySelector('b').nextSibling.textContent=' ',t.querySelector('b').textContent='You picked '+N[k][1]+'. These drawings are still for The Closing Kitchen, and are redrawn for your layout once it is final.'; })();
+</script>
 </html>
