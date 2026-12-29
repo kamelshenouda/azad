@@ -27,7 +27,7 @@ header{display:flex;flex-direction:column;gap:6px;padding:8px 16px 10px;border-b
 .top nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 header h1{margin:0;font:600 17px var(--display);letter-spacing:-.01em}
 .top .sp{flex:1}
-p.note{margin:0;color:var(--muted);font-size:12.5px}
+p.note{margin:0;color:var(--muted);font-size:12.5px} #diff,.gl{font-size:14px} .gl{display:inline-flex;align-items:center;gap:8px;margin-left:10px;min-height:32px;color:var(--ink);font-weight:600;cursor:pointer} .gl[hidden]{display:none} .gl input{width:18px;height:18px;accent-color:var(--accent)} #diff b{color:var(--ink);font-weight:600}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .ctl .grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 label{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--display);color:var(--muted)}
@@ -58,7 +58,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
 @media (max-width:760px){ main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   header{padding:2px 12px 8px;gap:4px}
   .top nav{font-size:12.5px;gap:0;flex-wrap:nowrap;justify-content:space-between;width:100%;letter-spacing:-.01em} .top nav a{min-height:40px}
-  header h1,.top .sp,p.note{display:none}
+  header h1,.top .sp,p.note.tip{display:none}
   .lr .lrw,.lr .tb{display:none}
   .ctl{gap:6px 8px} .ctl .grp{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
   .ctl .grp label{min-width:0} .ctl .grp select{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 2px 6px 6px;letter-spacing:-.01em}
@@ -87,7 +87,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   <div class="go" role="group" aria-label="Go to the same spot in both views"><span>Go to</span>
     <button type="button" data-v="entrance">Front door</button><button type="button" data-v="kitchen">Kitchen</button><button type="button" data-v="living">Living</button><button type="button" data-v="reception">Reception</button><button type="button" data-v="master">Main bedroom</button><button type="button" data-v="garden">Garden</button><button type="button" data-v="overview">From above</button>
   </div>
-  <p class="note">See the same spot in two layouts: move in either view and the other follows. Room names can differ, because the same spot belongs to another room in each plan.</p>
+  <p class="note"><span id="diff"></span> <label class="gl" id="gl" hidden><input type="checkbox" id="glass"> Draw the glass across</label></p>
+  <p class="note tip">Each room opens from its own best spot. Move in either view and the other comes to the same place and follows. Room names can differ, because the same place belongs to another room in each plan.</p>
 </header>
 <main>
   <div class="side" id="sa"><iframe id="fa" title="Left plan in 3D"></iframe><div class="card" id="ca"></div></div>
@@ -99,10 +100,11 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   var PLANS=[['p1','The Foyer','The architect’s design: a foyer at the door, the kitchen opened to dining','The Foyer'],
     ['p5','The Arches','The Foyer’s walls with three round arches and a plaster foyer arch','The Arches'],
     ['d','The Big Island','Kitchen, dining and living as one room','The Big Island'],
-    ['c','The Closing Kitchen','An open kitchen with an island beside the living room','The Closing Kitchen'],
+    ['c','The Closing Kitchen','A kitchen with an island that fluted-glass panels open or close','The Closing Kitchen'],
     ['g1','Glass room · reception','The Foyer with a glass garden room off the reception, 18.6 m²: a study','Glass room 1'],
     ['g2','Glass room · reception + living','The Foyer with one glass room across the reception and the living room, 30.2 m²: a study','Glass room 2'],
     ['existing','As built','The apartment today: an empty shell, walls, doors and windows only','As built']];
+  var DIFF={p1:'a satin-glass door can screen the foyer, and the kitchen stays open',p5:'round arches in place of doors, and the kitchen stays open',d:'nothing closes the kitchen, round the largest island',c:'seven fluted-glass panels close the kitchen',g1:'The Foyer’s plan with a glass room off the reception',g2:'The Foyer’s plan with a glass room across the reception and the living room',existing:'the apartment today, with the kitchen behind walls'};
   var Q=new URLSearchParams(location.search), PK=(function(){ try{ return (JSON.parse(localStorage.getItem('azad-choice')||'null')||{}).p; }catch(e){} })(), A=Q.get('a')||PK||'c', B=Q.get('b')||(A==='p5'?'c':'p5'), V=Q.get('v');
   function known(k){ return PLANS.some(function(p){ return p[0]===k; }); }
   if(!known(A))A='p1'; if(!known(B)||B===A)B=A==='p5'?'c':'p5';
@@ -116,6 +118,18 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   var lead=fa, last='', state={};
   function api(f){ try{ var w=f.contentWindow; return w&&w.AZAD_READY&&w.AZAD3D; }catch(e){ return null; } }
   function card(f){ return f===fa?document.getElementById('ca'):document.getElementById('cb'); }
+  function diff(){ var d=document.getElementById('diff'); d.textContent=''; [fa,fb].forEach(function(f,i){ var p=plan(f.dataset.k); if(!p)return; if(i)d.appendChild(document.createTextNode('. ')); var b=document.createElement('b'); b.textContent=p[1]+': '; d.appendChild(b); d.appendChild(document.createTextNode(DIFF[p[0]])); }); d.appendChild(document.createTextNode('.')); document.getElementById('gl').hidden=fa.dataset.k!=='c'&&fb.dataset.k!=='c'; }
+  function glass(){ [fa,fb].forEach(function(f){ var x=api(f); if(x&&x.glass&&f.dataset.k==='c')x.glass(document.getElementById('glass').checked); }); }
+  document.getElementById('glass').addEventListener('change',glass);
+  // each view from its own best spot, until someone moves: then the other glides to the same spot and follows
+  var own=null;
+  // the kitchens from close by, where the photoreal pictures were taken: x, y, height, then where it looks (plan cm)
+  var NEAR={p1:[1545,985,150,1110,1180,95],p5:[1545,985,150,1110,1180,95],g1:[1545,985,150,1110,1180,95],g2:[1545,985,150,1110,1180,95],c:[1545,985,150,1110,1180,95],d:[1545,985,150,1110,1180,95]};
+  function spot(x,v,k){ try{ x.goto(v); var n=v==='kitchen'&&NEAR[k]; if(n){ var m=x.camToken().split('~'), dx=n[3]-n[0], dy=n[4]-n[1]; m[3]=n[0]; m[4]=n[1]; m[5]=n[2]; m[6]=Math.atan2(dy,dx)*180/Math.PI; m[7]=Math.atan2(n[5]-n[2],Math.sqrt(dx*dx+dy*dy))*180/Math.PI; x.setCam(m.join('~')); } }catch(e){} }
+  function goOwn(v){ own=v; [fa,fb].forEach(function(f){ var x=api(f); if(x)spot(x,v,f.dataset.k); }); }
+  function meet(){ if(!own)return; own=null; if(!link.checked)return; var L=api(lead), F=api(lead===fa?fb:fa); if(!L||!F)return; var a=F.camToken().split('~'), t0=performance.now(); glide=true;
+    (function step(){ var k=Math.min(1,(performance.now()-t0)/450), e=k*(2-k), m=L.camToken().split('~'); if(a[2]!==m[2])k=1; else for(var i=3;i<9;i++){ var d=m[i]-a[i]; if(i===6&&m[2]==='e')d=((d+540)%360+360)%360-180; m[i]=+a[i]+d*e; } F.setCam(m.join('~')); if(k<1)requestAnimationFrame(step); else { glide=false; last=''; } })(); }
+  var glide=false;
   function side(f){ return f===fa?(phone.matches?'Top':'Left'):(phone.matches?'Bottom':'Right'); }
   function drawCard(f,k,loading){ var p=plan(k), c=card(f); c.textContent='';
     var b=document.createElement('b'); b.textContent=(loading?'Loading ':'')+p[1]+(loading?'…':''); c.appendChild(b);
@@ -130,16 +144,17 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
     var tries=0, t=setInterval(function(){ var w; try{ w=f.contentWindow; }catch(e){ clearInterval(t); return; }
       if(w&&w.AZAD_READY){ clearInterval(t); quiet(w); f.dataset.k&&drawCard(f,f.dataset.k,false);
         live.textContent=side(f)+' view: '+plan(f.dataset.k)[1]+' is ready.';
-        ['pointerdown','wheel','keydown','touchstart'].forEach(function(ev){ w.addEventListener(ev,function(){ lead=f; last=''; hideHint(); },{capture:true,passive:true}); });
+        ['pointerdown','wheel','keydown','touchstart'].forEach(function(ev){ w.addEventListener(ev,function(){ lead=f; last=''; hideHint(); meet(); },{capture:true,passive:true}); });
         var other=f===fa?fb:fa, o=api(other);
-        if(V&&!o){ w.AZAD3D.setCam(V); V=null; } else if(o&&w.AZAD3D)w.AZAD3D.setCam(o.camToken());
-        readHour(); }
+        if(own)spot(w.AZAD3D,own,f.dataset.k); else if(V&&!o){ w.AZAD3D.setCam(V); V=null; } else if(o&&w.AZAD3D)w.AZAD3D.setCam(o.camToken());
+        readHour(); glass(); }
       if(++tries>100&&!(w&&w.AZAD_READY)){ clearInterval(t); failed(f); } },200); }); }
   function failed(f){ var s=f.parentNode, d=document.createElement('div'); d.className='fail';
     var b=document.createElement('button'); b.type='button'; b.textContent='This plan didn’t load. Try again'; b.onclick=function(){ d.remove(); load(f,f.dataset.k); };
     d.appendChild(b); s.appendChild(d); }
   function load(f,k){ var old=f.parentNode.querySelector('.fail'); if(old)old.remove();
-    f.dataset.k=k; f.title=plan(k)[1]+' in 3D'; drawCard(f,k,true); f.src='3d.html?embed=1&plan='+encodeURIComponent(k); }
+    f.dataset.k=k; diff(); f.title=plan(k)[1]+' in 3D'; drawCard(f,k,true); f.src='3d.html?embed=1&plan='+encodeURIComponent(k); }
+  if(!V)own='kitchen';
   hook(fa); hook(fb); load(fa,A); load(fb,B);
   function url(tok){ var q='?a='+pa.value+'&b='+pb.value+(tok?'&v='+encodeURIComponent(tok):''); try{ history.replaceState(null,'',q); }catch(e){} return q; }
   pa.addEventListener('change',function(){ guard(); load(fa,pa.value); url(); });
@@ -149,8 +164,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   function fmt(h){ var m=Math.round((h%1)*60); return Math.floor(h)+':'+(m<10?'0':'')+m; }
   function readHour(){ var L=api(lead)||api(fa); if(!L)return; var h=+L.camToken().split('~').pop(); if(isFinite(h)){ hr.value=h; hrv.textContent=fmt(h); } }
   hr.addEventListener('input',function(){ var h=+hr.value; hrv.textContent=fmt(h); [fa,fb].forEach(function(f){ var x=api(f); if(x){ var m=x.camToken().split('~'); m[m.length-1]=h; x.setCam(m.join('~')); } }); last=''; });
-  // the same spot in both: fly the leading view, the other follows
-  [].forEach.call(document.querySelectorAll('.go button'),function(b){ b.addEventListener('click',function(){ var L=api(lead)||api(fa); if(!L)return; try{ L.goto(b.getAttribute('data-v')); }catch(e){ return; } var F=api(lead===fa?fb:fa); if(F)F.setCam(L.camToken()); last=''; hideHint(); }); });
+  // the same room in both, each from its own best spot
+  [].forEach.call(document.querySelectorAll('.go button'),function(b){ b.addEventListener('click',function(){ goOwn(b.getAttribute('data-v')); hideHint(); }); });
   document.getElementById('copy').addEventListener('click',function(){ var L=api(lead), q=url(L&&L.camToken()), btn=this, u=location.href.split('?')[0]+q;
     function done(t){ btn.textContent=t; setTimeout(function(){ btn.innerHTML='<span class="lw">Copy a link to this comparison</span><span class="sh">Copy link</span>'; },2200); }
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){ done('Link copied'); },function(){ done('Copy the address bar'); }); else done('Copy the address bar'); });
@@ -158,7 +173,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   var hint=null; if(phone.matches){ try{ if(!sessionStorage.getItem('azCmpHint')){ hint=document.createElement('div'); hint.className='hint'; hint.textContent='Drag to look around. Both views move together.'; document.getElementById('sa').appendChild(hint); setTimeout(hideHint,6000); } }catch(e){} }
   function hideHint(){ if(hint){ hint.classList.add('gone'); try{ sessionStorage.setItem('azCmpHint','1'); }catch(e){} hint=null; } }
   (function tick(){
-    if(!document.hidden&&link.checked){ var L=api(lead), F=api(lead===fa?fb:fa);
+    if(!document.hidden&&link.checked&&!own&&!glide){ var L=api(lead), F=api(lead===fa?fb:fa);
       if(L&&F){ var tok=L.camToken(); if(tok!==last){ last=tok; F.setCam(tok); } } }
     requestAnimationFrame(tick); })();
 })();
