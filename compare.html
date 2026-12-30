@@ -85,7 +85,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
     <button type="button" class="cp" id="copy"><span class="lw">Copy a link to this comparison</span><span class="sh">Copy link</span></button>
   </div>
   <div class="go" role="group" aria-label="Go to the same spot in both views"><span>Go to</span>
-    <button type="button" data-v="entrance">Front door</button><button type="button" data-v="kitchen">Kitchen</button><button type="button" data-v="living">Living</button><button type="button" data-v="reception">Reception</button><button type="button" data-v="master">Main bedroom</button><button type="button" data-v="garden">Garden</button><button type="button" data-v="overview">From above</button>
+    <button type="button" data-v="entrance">Front door</button><button type="button" data-v="kitchen">Kitchen</button><button type="button" data-v="living">Living</button><button type="button" data-v="reception">Reception</button><button type="button" data-v="master">Master bedroom</button><button type="button" data-v="garden">Garden</button><button type="button" data-v="overview">From above</button>
   </div>
   <p class="note"><span id="diff"></span> <label class="gl" id="gl" hidden><input type="checkbox" id="glass"> Draw the glass across</label></p>
   <p class="note tip">Each room opens from its own best spot. Move in either view and the other comes to the same place and follows. Room names can differ, because the same place belongs to another room in each plan.</p>
@@ -125,7 +125,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;back
   var own=null;
   // the kitchens from close by, where the photoreal pictures were taken: x, y, height, then where it looks (plan cm)
   var NEAR={p1:[1545,985,150,1110,1180,95],p5:[1545,985,150,1110,1180,95],g1:[1545,985,150,1110,1180,95],g2:[1545,985,150,1110,1180,95],c:[1545,985,150,1110,1180,95],d:[1545,985,150,1110,1180,95]};
-  function spot(x,v,k){ try{ x.goto(v); var n=v==='kitchen'&&NEAR[k]; if(n){ var m=x.camToken().split('~'), dx=n[3]-n[0], dy=n[4]-n[1]; m[3]=n[0]; m[4]=n[1]; m[5]=n[2]; m[6]=Math.atan2(dy,dx)*180/Math.PI; m[7]=Math.atan2(n[5]-n[2],Math.sqrt(dx*dx+dy*dy))*180/Math.PI; x.setCam(m.join('~')); } }catch(e){} }
+  function spot(x,v,k){ try{ if(v==='kitchen'&&(k==='c'||k==='d')){ x.goto('kitchenc'); return; } /* where its true picture was taken */ x.goto(v); var n=v==='kitchen'&&(k==='g1'||k==='g2'||k==='existing')&&NEAR[k]; if(v==='kitchen'&&k==='existing')n=NEAR.p1; if(n){ var m=x.camToken().split('~'), dx=n[3]-n[0], dy=n[4]-n[1]; m[3]=n[0]; m[4]=n[1]; m[5]=n[2]; m[6]=Math.atan2(dy,dx)*180/Math.PI; m[7]=Math.atan2(n[5]-n[2],Math.sqrt(dx*dx+dy*dy))*180/Math.PI; x.setCam(m.join('~')); } }catch(e){} }
   function goOwn(v){ own=v; [fa,fb].forEach(function(f){ var x=api(f); if(x)spot(x,v,f.dataset.k); }); }
   function meet(){ if(!own)return; own=null; if(!link.checked)return; var L=api(lead), F=api(lead===fa?fb:fa); if(!L||!F)return; var a=F.camToken().split('~'), t0=performance.now(); glide=true;
     (function step(){ var k=Math.min(1,(performance.now()-t0)/450), e=k*(2-k), m=L.camToken().split('~'); if(a[2]!==m[2])k=1; else for(var i=3;i<9;i++){ var d=m[i]-a[i]; if(i===6&&m[2]==='e')d=((d+540)%360+360)%360-180; m[i]=+a[i]+d*e; } F.setCam(m.join('~')); if(k<1)requestAnimationFrame(step); else { glide=false; last=''; } })(); }
